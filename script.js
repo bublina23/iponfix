@@ -111,6 +111,7 @@ function translateVal(val) {
   return val === "Po domluvě" ? i18n[currentLang].byAgreement : val;
 }
 
+// ===== CENÍK =====
 function onBrandChange(brand) {
   const modelSelect = document.getElementById('select-model');
   const resultDiv = document.getElementById('price-result');
@@ -190,15 +191,56 @@ function onModelChange(modelIndex) {
   `;
 }
 
+// ===== POPTÁVKOVÝ FORMULÁŘ (KASKÁDA + VLASTNÍ TEXTOVÉ OKNO) =====
+function onFormBrandChange(brand) {
+  const modelSelect = document.getElementById('form-model');
+  const customGroup = document.getElementById('custom-device-group');
+  const customInput = document.getElementById('custom-device');
+
+  customGroup.style.display = 'none';
+  customInput.required = false;
+  customInput.value = '';
+
+  if (!brand || !priceData[brand]) {
+    modelSelect.disabled = true;
+    modelSelect.innerHTML = `<option value="">${i18n[currentLang].selectBrandFirst}</option>`;
+    return;
+  }
+
+  const models = priceData[brand];
+  modelSelect.disabled = false;
+  modelSelect.innerHTML =
+    `<option value="">${i18n[currentLang].selectModel}</option>` +
+    models.map(item => `<option value="${item.model}">${item.model}</option>`).join('');
+
+  if (models.length === 1) {
+    modelSelect.value = models[0].model;
+    onFormModelChange(models[0].model);
+  }
+}
+
+function onFormModelChange(modelVal) {
+  const customGroup = document.getElementById('custom-device-group');
+  const customInput = document.getElementById('custom-device');
+
+  // Pokud vybere „Jiné“, „Ostatní“ nebo „Všechny modely“, ukáže se okno pro dopsání
+  if (
+    modelVal.includes('Jiné') ||
+    modelVal.includes('Ostatní') ||
+    modelVal.includes('Všechny modely')
+  ) {
+    customGroup.style.display = 'block';
+    customInput.required = true;
+  } else {
+    customGroup.style.display = 'none';
+    customInput.required = false;
+    customInput.value = '';
+  }
+}
+
 // FAQ rozklikávání
 function toggleFaq(btn) {
   btn.parentElement.classList.toggle('open');
-}
-
-// Poptávkový formulář
-function handleSubmit(e) {
-  e.preventDefault();
-  document.getElementById('form-msg').style.display = 'block';
 }
 
 // Přepínač jazyků (CZ / EN / UA) pro celou stránku
@@ -215,12 +257,18 @@ function setLang(lang, btn) {
     el.placeholder = el.getAttribute('data-placeholder-' + lang);
   });
 
-  // Překreslit i právě vybraný ceník
+  // Překreslit ceník
   const brand = document.getElementById('select-brand').value;
   const modelIdx = document.getElementById('select-model').value;
   if (!brand) {
     document.getElementById('select-model').innerHTML = `<option value="">${i18n[lang].selectBrandFirst}</option>`;
   } else if (modelIdx !== '') {
     onModelChange(modelIdx);
+  }
+
+  // Překreslit placeholder ve formuláři, pokud ještě není vybrána značka
+  const formBrand = document.getElementById('form-brand').value;
+  if (!formBrand) {
+    document.getElementById('form-model').innerHTML = `<option value="">${i18n[lang].selectBrandFirst}</option>`;
   }
 }
