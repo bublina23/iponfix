@@ -1,3 +1,38 @@
+let currentLang = 'cs';
+
+const i18n = {
+  cs: {
+    selectBrandFirst: "— Nejprve vyberte značku —",
+    selectModel: "— Vyberte model —",
+    display: "Displej",
+    battery: "Baterie",
+    back: "Zadní sklo",
+    other: "Jiné opravy",
+    byAgreement: "Po domluvě",
+    byAgreementText: "Cena opravy je <strong>po domluvě</strong>. Zavolejte nebo napište na"
+  },
+  en: {
+    selectBrandFirst: "— Select brand first —",
+    selectModel: "— Select model —",
+    display: "Screen",
+    battery: "Battery",
+    back: "Back glass",
+    other: "Other repairs",
+    byAgreement: "By agreement",
+    byAgreementText: "Repair price is <strong>by agreement</strong>. Call or write to"
+  },
+  ua: {
+    selectBrandFirst: "— Спочатку виберіть бренд —",
+    selectModel: "— Виберіть модель —",
+    display: "Дисплей",
+    battery: "Батарея",
+    back: "Заднє скло",
+    other: "Інший ремонт",
+    byAgreement: "За домовленістю",
+    byAgreementText: "Ціна ремонту <strong>за домовленістю</strong>. Зателефонуйте або напишіть на"
+  }
+};
+
 const priceData = {
   apple: [
     { model: "iPhone 16 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
@@ -72,6 +107,10 @@ const priceData = {
   ]
 };
 
+function translateVal(val) {
+  return val === "Po domluvě" ? i18n[currentLang].byAgreement : val;
+}
+
 function onBrandChange(brand) {
   const modelSelect = document.getElementById('select-model');
   const resultDiv = document.getElementById('price-result');
@@ -79,17 +118,16 @@ function onBrandChange(brand) {
 
   if (!brand || !priceData[brand]) {
     modelSelect.disabled = true;
-    modelSelect.innerHTML = '<option value="">— Nejprve vyberte značku —</option>';
+    modelSelect.innerHTML = `<option value="">${i18n[currentLang].selectBrandFirst}</option>`;
     return;
   }
 
   const models = priceData[brand];
   modelSelect.disabled = false;
   modelSelect.innerHTML =
-    '<option value="">— Vyberte model —</option>' +
+    `<option value="">${i18n[currentLang].selectModel}</option>` +
     models.map((item, idx) => `<option value="${idx}">${item.model}</option>`).join('');
 
-  // Pokud má značka jen jednu možnost (Motorola, Huawei, Honor, Jiné), rovnou ji vybereme a ukážeme cenu
   if (models.length === 1) {
     modelSelect.value = '0';
     onModelChange('0');
@@ -99,6 +137,7 @@ function onBrandChange(brand) {
 function onModelChange(modelIndex) {
   const brand = document.getElementById('select-brand').value;
   const resultDiv = document.getElementById('price-result');
+  const t = i18n[currentLang];
 
   if (!brand || modelIndex === '') {
     resultDiv.innerHTML = '';
@@ -117,9 +156,9 @@ function onModelChange(modelIndex) {
       <div class="price-result-card" style="text-align: center;">
         <h3>${item.model}</h3>
         <p style="font-size: 1.05rem; color: var(--text);">
-          Cena opravy je <strong>po domluvě</strong>. Zavolejte nebo napište na
+          ${t.byAgreementText}
           <a href="tel:+420778449232" style="color: var(--primary-dark); font-weight: 700;">+420 778 449 232</a>
-          (nebo na <a href="mailto:iponfix@gmail.com" style="color: var(--primary-dark); font-weight: 700;">iponfix@gmail.com</a>).
+          (<a href="mailto:iponfix@gmail.com" style="color: var(--primary-dark); font-weight: 700;">iponfix@gmail.com</a>).
         </p>
       </div>
     `;
@@ -131,20 +170,20 @@ function onModelChange(modelIndex) {
       <h3>${item.model}</h3>
       <div class="price-result-grid">
         <div class="price-result-item">
-          <span>Displej</span>
-          <strong>${item.display}</strong>
+          <span>${t.display}</span>
+          <strong>${translateVal(item.display)}</strong>
         </div>
         <div class="price-result-item">
-          <span>Baterie</span>
-          <strong>${item.battery}</strong>
+          <span>${t.battery}</span>
+          <strong>${translateVal(item.battery)}</strong>
         </div>
         <div class="price-result-item">
-          <span>Zadní sklo</span>
-          <strong>${item.back}</strong>
+          <span>${t.back}</span>
+          <strong>${translateVal(item.back)}</strong>
         </div>
         <div class="price-result-item">
-          <span>Jiné opravy</span>
-          <strong>${item.other}</strong>
+          <span>${t.other}</span>
+          <strong>${translateVal(item.other)}</strong>
         </div>
       </div>
     </div>
@@ -162,11 +201,26 @@ function handleSubmit(e) {
   document.getElementById('form-msg').style.display = 'block';
 }
 
-// Přepínač jazyků (CZ / EN / UA)
+// Přepínač jazyků (CZ / EN / UA) pro celou stránku
 function setLang(lang, btn) {
+  currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+
   document.querySelectorAll('[data-' + lang + ']').forEach(el => {
     el.innerHTML = el.getAttribute('data-' + lang);
   });
+
+  document.querySelectorAll('[data-placeholder-' + lang + ']').forEach(el => {
+    el.placeholder = el.getAttribute('data-placeholder-' + lang);
+  });
+
+  // Překreslit i právě vybraný ceník
+  const brand = document.getElementById('select-brand').value;
+  const modelIdx = document.getElementById('select-model').value;
+  if (!brand) {
+    document.getElementById('select-model').innerHTML = `<option value="">${i18n[lang].selectBrandFirst}</option>`;
+  } else if (modelIdx !== '') {
+    onModelChange(modelIdx);
+  }
 }
