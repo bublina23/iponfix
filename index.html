@@ -307,7 +307,7 @@
     </div>
   </section>
 
-  <!-- ===== 7. RYCHLÝ KONTAKT / NEZÁVAZNÁ POPTÁVKA (NETLIFY FORMS) ===== -->
+  <!-- ===== 7. RYCHLÝ KONTAKT / NEZÁVAZNÁ POPTÁVKA (FORMSUBMIT.CO) ===== -->
   <section id="rychly-kontakt" class="section-white">
     <div class="container">
       <div class="section-header">
@@ -318,14 +318,14 @@
         </p>
       </div>
       <div class="form-card">
-        <form name="poptavka" method="POST" data-netlify="true">
-          <!-- Nutné pro správné rozpoznání formuláře v Netlify -->
-          <input type="hidden" name="form-name" value="poptavka" />
+        <form action="https://formsubmit.co/iponfix@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="Nová poptávka z webu iPonFix!" />
+          <input type="hidden" name="_captcha" value="false" />
 
           <div class="form-row">
             <div class="form-group">
               <label><span data-cs="Značka zařízení" data-en="Device brand" data-ua="Бренд пристрою">Značka zařízení</span> <span class="req">*</span></label>
-              <select name="znacka" required>
+              <select name="Značka" required>
                 <option value="" data-cs="Vyberte značku" data-en="Select brand" data-ua="Виберіть бренд">Vyberte značku</option>
                 <option value="Apple (iPhone)">Apple (iPhone)</option>
                 <option value="Samsung">Samsung</option>
@@ -338,7 +338,7 @@
             </div>
             <div class="form-group">
               <label><span data-cs="Model zařízení" data-en="Device model" data-ua="Модель пристрою">Model zařízení</span> <span class="req">*</span></label>
-              <input type="text" name="model" required
+              <input type="text" name="Model" required
                 placeholder="Např. iPhone 14 Pro nebo Samsung S23"
                 data-placeholder-cs="Např. iPhone 14 Pro nebo Samsung S23"
                 data-placeholder-en="E.g. iPhone 14 Pro or Samsung S23"
@@ -348,7 +348,7 @@
 
           <div class="form-group">
             <label><span data-cs="Typ opravy" data-en="Repair type" data-ua="Тип ремонту">Typ opravy</span> <span class="req">*</span></label>
-            <select name="typ_opravy" required>
+            <select name="Typ opravy" required>
               <option value="Výměna displeje" data-cs="Výměna displeje" data-en="Screen replacement" data-ua="Заміна дисплея">Výměna displeje</option>
               <option value="Výměna baterie" data-cs="Výměna baterie" data-en="Battery replacement" data-ua="Заміна батареї">Výměna baterie</option>
               <option value="Výměna zadního skla" data-cs="Výměna zadního skla" data-en="Back glass replacement" data-ua="Заміна заднього скла">Výměna zadního skla</option>
@@ -360,7 +360,7 @@
 
           <div class="form-group">
             <label data-cs="Popis závady" data-en="Issue description" data-ua="Опис несправності">Popis závady</label>
-            <textarea name="popis_zavady" rows="3"
+            <textarea name="Popis závady" rows="3"
               placeholder="Stručně popište, jak se závada projevuje nebo jak k poškození došlo."
               data-placeholder-cs="Stručně popište, jak se závada projevuje nebo jak k poškození došlo."
               data-placeholder-en="Briefly describe the issue or how the damage happened."
@@ -370,7 +370,7 @@
           <div class="form-row">
             <div class="form-group">
               <label><span data-cs="Jméno" data-en="First name" data-ua="Ім’я">Jméno</span> <span class="req">*</span></label>
-              <input type="text" name="jmeno" required
+              <input type="text" name="Jméno" required
                 placeholder="Zadejte jméno"
                 data-placeholder-cs="Zadejte jméno"
                 data-placeholder-en="Enter first name"
@@ -378,7 +378,7 @@
             </div>
             <div class="form-group">
               <label><span data-cs="Příjmení" data-en="Last name" data-ua="Прізвище">Příjmení</span> <span class="req">*</span></label>
-              <input type="text" name="prijmeni" required
+              <input type="text" name="Příjmení" required
                 placeholder="Zadejte příjmení"
                 data-placeholder-cs="Zadejte příjmení"
                 data-placeholder-en="Enter last name"
@@ -389,7 +389,7 @@
           <div class="form-row">
             <div class="form-group">
               <label><span data-cs="Telefonní číslo" data-en="Phone number" data-ua="Номер телефону">Telefonní číslo</span> <span class="req">*</span></label>
-              <input type="tel" name="telefon" required
+              <input type="tel" name="Telefon" required
                 placeholder="Např. 722 247 621"
                 data-placeholder-cs="Např. 722 247 621"
                 data-placeholder-en="E.g. +420 722 247 621"
@@ -397,7 +397,7 @@
             </div>
             <div class="form-group">
               <label data-cs="Email" data-en="Email" data-ua="Електронна пошта">Email</label>
-              <input type="email" name="email"
+              <input type="email" name="Email"
                 placeholder="Např. vas@email.cz"
                 data-placeholder-cs="Např. vas@email.cz"
                 data-placeholder-en="E.g. you@email.com"
