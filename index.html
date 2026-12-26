@@ -307,7 +307,7 @@
     </div>
   </section>
 
-  <!-- ===== 7. RYCHLÝ KONTAKT / NEZÁVAZNÁ POPTÁVKA ===== -->
+  <!-- ===== 7. RYCHLÝ KONTAKT / NEZÁVAZNÁ POPTÁVKA (NETLIFY FORMS) ===== -->
   <section id="rychly-kontakt" class="section-white">
     <div class="container">
       <div class="section-header">
@@ -318,24 +318,27 @@
         </p>
       </div>
       <div class="form-card">
-        <form onsubmit="handleSubmit(event)">
+        <form name="poptavka" method="POST" data-netlify="true">
+          <!-- Nutné pro správné rozpoznání formuláře v Netlify -->
+          <input type="hidden" name="form-name" value="poptavka" />
+
           <div class="form-row">
             <div class="form-group">
               <label><span data-cs="Značka zařízení" data-en="Device brand" data-ua="Бренд пристрою">Značka zařízení</span> <span class="req">*</span></label>
-              <select required>
+              <select name="znacka" required>
                 <option value="" data-cs="Vyberte značku" data-en="Select brand" data-ua="Виберіть бренд">Vyberte značku</option>
-                <option>Apple (iPhone)</option>
-                <option>Samsung</option>
-                <option>Xiaomi</option>
-                <option>Motorola</option>
-                <option>Huawei</option>
-                <option>Honor</option>
-                <option data-cs="Jiná značka" data-en="Other brand" data-ua="Інший бренд">Jiná značka</option>
+                <option value="Apple (iPhone)">Apple (iPhone)</option>
+                <option value="Samsung">Samsung</option>
+                <option value="Xiaomi">Xiaomi</option>
+                <option value="Motorola">Motorola</option>
+                <option value="Huawei">Huawei</option>
+                <option value="Honor">Honor</option>
+                <option value="Jiná značka" data-cs="Jiná značka" data-en="Other brand" data-ua="Інший бренд">Jiná značka</option>
               </select>
             </div>
             <div class="form-group">
               <label><span data-cs="Model zařízení" data-en="Device model" data-ua="Модель пристрою">Model zařízení</span> <span class="req">*</span></label>
-              <input type="text" required
+              <input type="text" name="model" required
                 placeholder="Např. iPhone 14 Pro nebo Samsung S23"
                 data-placeholder-cs="Např. iPhone 14 Pro nebo Samsung S23"
                 data-placeholder-en="E.g. iPhone 14 Pro or Samsung S23"
@@ -345,19 +348,19 @@
 
           <div class="form-group">
             <label><span data-cs="Typ opravy" data-en="Repair type" data-ua="Тип ремонту">Typ opravy</span> <span class="req">*</span></label>
-            <select required>
-              <option data-cs="Výměna displeje" data-en="Screen replacement" data-ua="Заміна дисплея">Výměna displeje</option>
-              <option data-cs="Výměna baterie" data-en="Battery replacement" data-ua="Заміна батареї">Výměna baterie</option>
-              <option data-cs="Výměna zadního skla" data-en="Back glass replacement" data-ua="Заміна заднього скла">Výměna zadního skla</option>
-              <option data-cs="Výměna nabíjecího konektoru" data-en="Charging port replacement" data-ua="Заміна роз’єму зарядки">Výměna nabíjecího konektoru</option>
-              <option data-cs="Výkup telefonu (nacenění)" data-en="Phone buyback (valuation)" data-ua="Викуп телефону (оцінка)">Výkup telefonu (nacenění)</option>
-              <option data-cs="Jiný dotaz / závada" data-en="Other question / issue" data-ua="Інше питання / несправність">Jiný dotaz / závada</option>
+            <select name="typ_opravy" required>
+              <option value="Výměna displeje" data-cs="Výměna displeje" data-en="Screen replacement" data-ua="Заміна дисплея">Výměna displeje</option>
+              <option value="Výměna baterie" data-cs="Výměna baterie" data-en="Battery replacement" data-ua="Заміна батареї">Výměna baterie</option>
+              <option value="Výměna zadního skla" data-cs="Výměna zadního skla" data-en="Back glass replacement" data-ua="Заміна заднього скла">Výměna zadního skla</option>
+              <option value="Výměna nabíjecího konektoru" data-cs="Výměna nabíjecího konektoru" data-en="Charging port replacement" data-ua="Заміна роз’єму зарядки">Výměna nabíjecího konektoru</option>
+              <option value="Výkup telefonu (nacenění)" data-cs="Výkup telefonu (nacenění)" data-en="Phone buyback (valuation)" data-ua="Викуп телефону (оцінка)">Výkup telefonu (nacenění)</option>
+              <option value="Jiný dotaz / závada" data-cs="Jiný dotaz / závada" data-en="Other question / issue" data-ua="Інше питання / несправність">Jiný dotaz / závada</option>
             </select>
           </div>
 
           <div class="form-group">
             <label data-cs="Popis závady" data-en="Issue description" data-ua="Опис несправності">Popis závady</label>
-            <textarea rows="3"
+            <textarea name="popis_zavady" rows="3"
               placeholder="Stručně popište, jak se závada projevuje nebo jak k poškození došlo."
               data-placeholder-cs="Stručně popište, jak se závada projevuje nebo jak k poškození došlo."
               data-placeholder-en="Briefly describe the issue or how the damage happened."
@@ -367,7 +370,7 @@
           <div class="form-row">
             <div class="form-group">
               <label><span data-cs="Jméno" data-en="First name" data-ua="Ім’я">Jméno</span> <span class="req">*</span></label>
-              <input type="text" required
+              <input type="text" name="jmeno" required
                 placeholder="Zadejte jméno"
                 data-placeholder-cs="Zadejte jméno"
                 data-placeholder-en="Enter first name"
@@ -375,7 +378,7 @@
             </div>
             <div class="form-group">
               <label><span data-cs="Příjmení" data-en="Last name" data-ua="Прізвище">Příjmení</span> <span class="req">*</span></label>
-              <input type="text" required
+              <input type="text" name="prijmeni" required
                 placeholder="Zadejte příjmení"
                 data-placeholder-cs="Zadejte příjmení"
                 data-placeholder-en="Enter last name"
@@ -386,7 +389,7 @@
           <div class="form-row">
             <div class="form-group">
               <label><span data-cs="Telefonní číslo" data-en="Phone number" data-ua="Номер телефону">Telefonní číslo</span> <span class="req">*</span></label>
-              <input type="tel" required
+              <input type="tel" name="telefon" required
                 placeholder="Např. 722 247 621"
                 data-placeholder-cs="Např. 722 247 621"
                 data-placeholder-en="E.g. +420 722 247 621"
@@ -394,7 +397,7 @@
             </div>
             <div class="form-group">
               <label data-cs="Email" data-en="Email" data-ua="Електронна пошта">Email</label>
-              <input type="email"
+              <input type="email" name="email"
                 placeholder="Např. vas@email.cz"
                 data-placeholder-cs="Např. vas@email.cz"
                 data-placeholder-en="E.g. you@email.com"
@@ -406,12 +409,6 @@
             data-cs="Odeslat nezávaznou poptávku" data-en="Send Free Quote Request" data-ua="Надіслати запит">
             Odeslat nezávaznou poptávku
           </button>
-          <p id="form-msg" style="display:none; margin-top:14px; color:#0284c7; font-weight:700; text-align:center;"
-            data-cs="Děkuji! Poptávka je připravena."
-            data-en="Thank you! Your inquiry is ready."
-            data-ua="Дякую! Ваш запит готовий.">
-            Děkuji! Poptávka je připravena.
-          </p>
         </form>
       </div>
     </div>
