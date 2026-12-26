@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>iPonFix | David Vyhnánek – Servis, výkup a prodej telefonů</title>
+  <!-- Favicon (ikonka v záložce prohlížeče) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230284c7'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='36' font-weight='bold' fill='%23ffffff'%3EiP%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -30,18 +32,18 @@
       <div class="main-nav-inner">
         <a href="#" class="brand">iPon<span>Fix</span></a>
 
+        <!-- Zjednodušené menu (5 hlavních položek) -->
         <nav class="nav-links">
-          <a href="#sluzby" data-cs="Služby" data-en="Services" data-ua="Послуги">Služby</a>
           <a href="#opravy" data-cs="Opravy" data-en="Repairs" data-ua="Ремонт">Opravy</a>
-          <a href="#vykup-prodej" data-cs="Výkup a prodej" data-en="Buy & Sell" data-ua="Викуп і продаж">Výkup a prodej</a>
-          <a href="#postup" data-cs="Postup" data-en="Process" data-ua="Як це працює">Postup</a>
+          <a href="#vykup-prodej" data-cs="Výkup & prodej" data-en="Buy & Sell" data-ua="Викуп і продаж">Výkup & prodej</a>
           <a href="#cenik" data-cs="Ceník" data-en="Pricing" data-ua="Ціни">Ceník</a>
-          <a href="#faq" data-cs="Časté dotazy" data-en="FAQ" data-ua="Часті питання">Časté dotazy</a>
-          <a href="#rychly-kontakt" data-cs="Nezávazná poptávka" data-en="Free Quote" data-ua="Запит">Nezávazná poptávka</a>
+          <a href="#faq" data-cs="FAQ" data-en="FAQ" data-ua="Часті питання">FAQ</a>
           <a href="#kontakt" data-cs="Kontakt" data-en="Contact" data-ua="Контакти">Kontakt</a>
         </nav>
 
-        <div class="nav-actions">
+        <div class="nav-actions" style="display:flex; align-items:center; gap:12px;">
+          <a href="#rychly-kontakt" class="btn-primary" style="padding:8px 14px; font-size:0.9rem; white-space:nowrap;"
+             data-cs="Nezávazná poptávka" data-en="Free Quote" data-ua="Запит">Nezávazná poptávka</a>
           <div class="lang-switch">
             <button class="lang-btn active" onclick="setLang('cs', this)">CZ</button>
             <button class="lang-btn" onclick="setLang('en', this)">EN</button>
@@ -67,6 +69,15 @@
         <div class="hero-buttons">
           <a href="#rychly-kontakt" class="btn-primary" data-cs="Nezávazně poptat opravu" data-en="Request a Repair" data-ua="Замовити ремонт">Nezávazně poptat opravu</a>
           <a href="#cenik" class="btn-outline" data-cs="Orientační ceník" data-en="Pricing" data-ua="Орієнтовні ціни">Orientační ceník</a>
+        </div>
+        <!-- Rychlý kontakt přes WhatsApp a SMS -->
+        <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <a href="https://wa.me/420778449232?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20dotaz%20ohledn%C4%9B%20servisu%20telefonu." target="_blank" rel="noopener"
+             style="display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px; background:#16a34a; color:#fff; font-weight:600; font-size:0.9rem; text-decoration:none;"
+             data-cs="Napsat na WhatsApp" data-en="Message on WhatsApp" data-ua="Написати в WhatsApp">Napsat na WhatsApp</a>
+          <a href="sms:+420778449232"
+             style="display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px; background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.25); font-weight:600; font-size:0.9rem; text-decoration:none;"
+             data-cs="Poslat SMS" data-en="Send SMS" data-ua="Надіслати SMS">Poslat SMS</a>
         </div>
       </div>
       <div class="photo-placeholder" data-cs="[Místo pro vlastní fotku – David u opravy telefonu / dílna]" data-en="[Photo placeholder – David repairing a phone / workshop]" data-ua="[Місце для власного фото – Давид ремонтує телефон / майстерня]">
@@ -224,7 +235,6 @@
         </p>
       </div>
 
-      <!-- Dvě rozbalovací nabídky (Značka -> Model) -->
       <div class="price-selectors">
         <div class="form-group" style="margin-bottom: 0;">
           <label for="select-brand" data-cs="1. Vyberte značku" data-en="1. Select brand" data-ua="1. Виберіть бренд">1. Vyberte značku</label>
@@ -248,7 +258,6 @@
         </div>
       </div>
 
-      <!-- Místo, kde se po výběru zobrazí cena -->
       <div id="price-result"></div>
     </div>
   </section>
@@ -307,7 +316,7 @@
     </div>
   </section>
 
-  <!-- ===== 7. RYCHLÝ KONTAKT / NEZÁVAZNÁ POPTÁVKA (FORMSUBMIT.CO + KASKÁDA) ===== -->
+  <!-- ===== 7. RYCHLÝ KONTAKT / NEZÁVAZNÁ POPTÁVKA (FORMSUBMIT.CO + KASKÁDA + PŘESMĚROVÁNÍ) ===== -->
   <section id="rychly-kontakt" class="section-white">
     <div class="container">
       <div class="section-header">
@@ -321,6 +330,8 @@
         <form action="https://formsubmit.co/iponfix@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="Nová poptávka z webu iPonFix!" />
           <input type="hidden" name="_captcha" value="false" />
+          <!-- Přesměrování zpět na web po odeslání (změň na svou novou doménu, až ji připojíš) -->
+          <input type="hidden" name="_next" value="https://iponfix.netlify.app/#rychly-kontakt" />
 
           <div class="form-row">
             <div class="form-group">
@@ -345,7 +356,6 @@
             </div>
           </div>
 
-          <!-- Skryté okno, které se ukáže jen při výběru „Jiné“ / „Všechny modely“ / „Ostatní“ -->
           <div class="form-group" id="custom-device-group" style="display: none;">
             <label for="custom-device"><span data-cs="Napište přesnou značku / model" data-en="Enter exact brand / model" data-ua="Вкажіть точний бренд / модель">Napište přesnou značku / model</span> <span class="req">*</span></label>
             <input type="text" id="custom-device" name="Vlastní značka / model"
@@ -465,6 +475,13 @@
           <p><strong data-cs="Telefon:" data-en="Phone:" data-ua="Телефон:">Telefon:</strong> +420 778 449 232</p>
           <p><strong>Instagram:</strong> @iPonFix</p>
           <p><strong>Facebook:</strong> David Vyhnánek</p>
+          <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="https://wa.me/420778449232?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20dotaz%20ohledn%C4%9B%20servisu%20telefonu." target="_blank" rel="noopener" class="btn-market"
+               style="background:#16a34a; color:#fff; border-color:#16a34a;"
+               data-cs="WhatsApp ↗" data-en="WhatsApp ↗" data-ua="WhatsApp ↗">WhatsApp ↗</a>
+            <a href="sms:+420778449232" class="btn-market"
+               data-cs="Poslat SMS ↗" data-en="Send SMS ↗" data-ua="Надіслати SMS ↗">Poslat SMS ↗</a>
+          </div>
         </div>
         <div>
           <iframe class="map-frame"
