@@ -307,7 +307,7 @@
     </div>
   </section>
 
-  <!-- ===== 7. RYCHLÝ KONTAKT / NEZÁVAZNÁ POPTÁVKA (FORMSUBMIT.CO) ===== -->
+  <!-- ===== 7. RYCHLÝ KONTAKT / NEZÁVAZNÁ POPTÁVKA (FORMSUBMIT.CO + KASKÁDA) ===== -->
   <section id="rychly-kontakt" class="section-white">
     <div class="container">
       <div class="section-header">
@@ -324,26 +324,35 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label><span data-cs="Značka zařízení" data-en="Device brand" data-ua="Бренд пристрою">Značka zařízení</span> <span class="req">*</span></label>
-              <select name="Značka" required>
-                <option value="" data-cs="Vyberte značku" data-en="Select brand" data-ua="Виберіть бренд">Vyberte značku</option>
-                <option value="Apple (iPhone)">Apple (iPhone)</option>
-                <option value="Samsung">Samsung</option>
-                <option value="Xiaomi">Xiaomi</option>
-                <option value="Motorola">Motorola</option>
-                <option value="Huawei">Huawei</option>
-                <option value="Honor">Honor</option>
-                <option value="Jiná značka" data-cs="Jiná značka" data-en="Other brand" data-ua="Інший бренд">Jiná značka</option>
+              <label for="form-brand"><span data-cs="Značka zařízení" data-en="Device brand" data-ua="Бренд пристрою">Značka zařízení</span> <span class="req">*</span></label>
+              <select id="form-brand" name="Značka" onchange="onFormBrandChange(this.value)" required>
+                <option value="" data-cs="— Vyberte značku —" data-en="— Select brand —" data-ua="— Виберіть бренд —">— Vyberte značku —</option>
+                <option value="apple">Apple (iPhone)</option>
+                <option value="samsung">Samsung</option>
+                <option value="xiaomi">Xiaomi</option>
+                <option value="motorola">Motorola</option>
+                <option value="huawei">Huawei</option>
+                <option value="honor">Honor</option>
+                <option value="jine" data-cs="Jiné značky" data-en="Other brands" data-ua="Інші бренди">Jiné značky</option>
               </select>
             </div>
+
             <div class="form-group">
-              <label><span data-cs="Model zařízení" data-en="Device model" data-ua="Модель пристрою">Model zařízení</span> <span class="req">*</span></label>
-              <input type="text" name="Model" required
-                placeholder="Např. iPhone 14 Pro nebo Samsung S23"
-                data-placeholder-cs="Např. iPhone 14 Pro nebo Samsung S23"
-                data-placeholder-en="E.g. iPhone 14 Pro or Samsung S23"
-                data-placeholder-ua="Напр. iPhone 14 Pro або Samsung S23" />
+              <label for="form-model"><span data-cs="Model zařízení" data-en="Device model" data-ua="Модель пристрою">Model zařízení</span> <span class="req">*</span></label>
+              <select id="form-model" name="Model" onchange="onFormModelChange(this.value)" disabled required>
+                <option value="" data-cs="— Nejprve vyberte značku —" data-en="— Select brand first —" data-ua="— Спочатку виберіть бренд —">— Nejprve vyberte značku —</option>
+              </select>
             </div>
+          </div>
+
+          <!-- Skryté okno, které se ukáže jen při výběru „Jiné“ / „Všechny modely“ / „Ostatní“ -->
+          <div class="form-group" id="custom-device-group" style="display: none;">
+            <label for="custom-device"><span data-cs="Napište přesnou značku / model" data-en="Enter exact brand / model" data-ua="Вкажіть точний бренд / модель">Napište přesnou značku / model</span> <span class="req">*</span></label>
+            <input type="text" id="custom-device" name="Vlastní značka / model"
+              placeholder="Např. Google Pixel 8 Pro nebo Realme 11"
+              data-placeholder-cs="Např. Google Pixel 8 Pro nebo Realme 11"
+              data-placeholder-en="E.g. Google Pixel 8 Pro or Realme 11"
+              data-placeholder-ua="Напр. Google Pixel 8 Pro або Realme 11" />
           </div>
 
           <div class="form-group">
