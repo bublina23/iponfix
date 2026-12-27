@@ -139,6 +139,7 @@ function onBrandChange(brand) {
 }
 
 function onModelChange(modelIndex) {
+ function onModelChange(modelIndex) {
   const brand = document.getElementById('select-brand').value;
   const resultDiv = document.getElementById('price-result');
   const t = i18n[currentLang];
@@ -156,18 +157,56 @@ function onModelChange(modelIndex) {
     item.connector === "Po domluvě" &&
     item.other === "Po domluvě";
 
+  // Pokud je celý model po domluvě
   if (allByAgreement) {
     resultDiv.innerHTML = `
       <div class="price-result-card" style="text-align: center;">
         <h3>${item.model}</h3>
-        <p style="font-size: 1.05rem; color: var(--text);">
+        <p style="font-size: 1.05rem; color: var(--text); margin-bottom: 16px;">
           ${t.byAgreementText}
           <a href="tel:+420778449232" style="color: var(--primary-dark); font-weight: 700;">+420 778 449 232</a>
           (<a href="mailto:iponfix@gmail.com" style="color: var(--primary-dark); font-weight: 700;">iponfix@gmail.com</a>).
         </p>
+        <a href="#rychly-kontakt" class="btn-primary" style="display: inline-block; padding: 10px 20px; text-decoration: none;">
+          ${t.byAgreement} →
+        </a>
       </div>
     `;
     return;
+  }
+
+  // Pomocná funkce: pokud je hodnota "Po domluvě", vycentruje ji a udělá z ní odkaz na formulář
+  function renderPriceItem(label, value) {
+    if (value === "Po domluvě") {
+      return `
+        <a href="#rychly-kontakt" class="price-result-item" style="grid-column: 1 / -1; text-align: center; text-decoration: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;">
+          <span>${label}</span>
+          <strong style="color: var(--primary-dark);">${t.byAgreement} →</strong>
+        </a>
+      `;
+    }
+    return `
+      <div class="price-result-item">
+        <span>${label}</span>
+        <strong>${value}</strong>
+      </div>
+    `;
+  }
+
+  resultDiv.innerHTML = `
+    <div class="price-result-card">
+      <h3>${item.model}</h3>
+      <div class="price-result-grid">
+        ${renderPriceItem(t.display, item.display)}
+        ${renderPriceItem(t.battery, item.battery)}
+        ${renderPriceItem(t.back, item.back)}
+        ${renderPriceItem(t.connector, item.connector)}
+        ${renderPriceItem(t.other, item.other)}
+      </div>
+    </div>
+  `;
+}
+
   }
 
   resultDiv.innerHTML = `
