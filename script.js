@@ -1,286 +1,265 @@
-let currentLang = 'cs';
-
-const i18n = {
-  cs: {
-    selectBrandFirst: "— Nejprve vyberte značku —",
-    selectModel: "— Vyberte model —",
-    display: "Displej",
-    battery: "Baterie",
-    back: "Zadní sklo",
-    connector: "Nabíjecí konektor",
-    other: "Jiné opravy",
-    byAgreement: "Po domluvě",
-    byAgreementText: "Cena opravy je <strong>po domluvě</strong>. Zavolejte nebo napište na"
-  },
-  en: {
-    selectBrandFirst: "— Select brand first —",
-    selectModel: "— Select model —",
-    display: "Screen",
-    battery: "Battery",
-    back: "Back glass",
-    connector: "Charging port",
-    other: "Other repairs",
-    byAgreement: "By agreement",
-    byAgreementText: "Repair price is <strong>by agreement</strong>. Call or write to"
-  },
-  ua: {
-    selectBrandFirst: "— Спочатку виберіть бренд —",
-    selectModel: "— Виберіть модель —",
-    display: "Дисплей",
-    battery: "Батарея",
-    back: "Заднє скло",
-    connector: "Роз’єм зарядки",
-    other: "Інший ремонт",
-    byAgreement: "За домовленістю",
-    byAgreementText: "Ціна ремонту <strong>за домовленістю</strong>. Зателефонуйте або напишіть на"
-  }
-};
-
-const priceData = {
-  apple: [
-    { model: "iPhone 16 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 16 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 16 Plus", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 16", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 15 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 15 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 15 Plus", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 15", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 14 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 14 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 14 Plus", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 14", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 13 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 13 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 13", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 13 mini", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 12 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 12 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 12", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 12 mini", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 11 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 11 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 11", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone XS Max", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone XS", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone XR", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone X", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone SE (2022)", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "iPhone SE (2020)", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Jiné / Další modely Apple", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", connector: "Po domluvě", other: "Po domluvě" }
-  ],
-  samsung: [
-    { model: "Galaxy S24 Ultra", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy S24+ / S24", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy S23 Ultra", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy S23+ / S23 / S23 FE", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy S22 Ultra / S22+ / S22", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy S21 Ultra / S21+ / S21 / S21 FE", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy S20 / S20 FE / S10", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy A55 / A54 / A53", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy A35 / A34 / A33", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy A25 / A24 / A23", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy A15 / A14 / A13", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy A52 / A52s / A51", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Jiné / Další modely Samsung", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", connector: "Po domluvě", other: "Po domluvě" }
-  ],
-  xiaomi: [
-    { model: "Xiaomi 14 / 14 Ultra / 13 / 13T", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Xiaomi 12 / 12T / 11T / 11 Lite", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Redmi Note 13 Pro+ / 13 Pro / 13", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Redmi Note 12 Pro / 12 / 12S", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Redmi Note 11 Pro / 11 / 11S", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Redmi Note 10 Pro / 10 / 9", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Redmi 13C / 12 / 12C / A2 / A3", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "POCO X6 Pro / X6 / X5 Pro / X5", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "POCO F5 / F4 / F3 / M6 Pro / M5", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
-    { model: "Jiné / Další modely Xiaomi", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", connector: "Po domluvě", other: "Po domluvě" }
-  ],
-  motorola: [
-    { model: "Všechny modely Motorola", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", connector: "Po domluvě", other: "Po domluvě" }
-  ],
-  huawei: [
-    { model: "Všechny modely Huawei", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", connector: "Po domluvě", other: "Po domluvě" }
-  ],
-  honor: [
-    { model: "Všechny modely Honor", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", connector: "Po domluvě", other: "Po domluvě" }
-  ],
-  jine: [
-    { model: "Ostatní značky a modely", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", connector: "Po domluvě", other: "Po domluvě" }
-  ]
-};
-
-function translateVal(val) {
-  return val === "Po domluvě" ? i18n[currentLang].byAgreement : val;
-}
-
-// ===== CENÍK =====
-function onBrandChange(brand) {
-  const modelSelect = document.getElementById('select-model');
-  const resultDiv = document.getElementById('price-result');
-  resultDiv.innerHTML = '';
-
-  if (!brand || !priceData[brand]) {
-    modelSelect.disabled = true;
-    modelSelect.innerHTML = `<option value="">${i18n[currentLang].selectBrandFirst}</option>`;
-    return;
-  }
-
-  const models = priceData[brand];
-  modelSelect.disabled = false;
-  modelSelect.innerHTML =
-    `<option value="">${i18n[currentLang].selectModel}</option>` +
-    models.map((item, idx) => `<option value="${idx}">${item.model}</option>`).join('');
-
-  if (models.length === 1) {
-    modelSelect.value = '0';
-    onModelChange('0');
-  }
-}
-
-function onModelChange(modelIndex) {
-  const brand = document.getElementById('select-brand').value;
-  const resultDiv = document.getElementById('price-result');
-  const t = i18n[currentLang];
-
-  if (!brand || modelIndex === '') {
-    resultDiv.innerHTML = '';
-    return;
-  }
-
-  const item = priceData[brand][modelIndex];
-  const allByAgreement =
-    item.display === "Po domluvě" &&
-    item.battery === "Po domluvě" &&
-    item.back === "Po domluvě" &&
-    item.connector === "Po domluvě" &&
-    item.other === "Po domluvě";
-
-  // Pokud je celý model po domluvě
-  if (allByAgreement) {
-    resultDiv.innerHTML = `
-      <div class="price-result-card" style="text-align: center;">
-        <h3>${item.model}</h3>
-        <p style="font-size: 1.05rem; color: var(--text); margin-bottom: 16px;">
-          ${t.byAgreementText}
-          <a href="tel:+420778449232" style="color: var(--primary-dark); font-weight: 700;">+420 778 449 232</a>
-          (<a href="mailto:iponfix@gmail.com" style="color: var(--primary-dark); font-weight: 700;">iponfix@gmail.com</a>).
-        </p>
-        <a href="#rychly-kontakt" class="btn-primary" style="display: inline-block; padding: 10px 20px; text-decoration: none;">
-          ${t.byAgreement} →
-        </a>
-      </div>
-    `;
-    return;
-  }
-
-  // Pomocná funkce: pokud je hodnota "Po domluvě", vycentruje ji a udělá z ní klikací odkaz na formulář
-  function renderPriceItem(label, value) {
-    if (value === "Po domluvě") {
-      return `
-        <a href="#rychly-kontakt" class="price-result-item" style="grid-column: 1 / -1; text-align: center; text-decoration: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;">
-          <span>${label}</span>
-          <strong style="color: var(--primary-dark);">${t.byAgreement} →</strong>
-        </a>
-      `;
+// ===== 1. DATA PRO CENÍK A FORMULÁŘ =====
+const phoneData = {
+  apple: {
+    name: "Apple (iPhone)",
+    models: {
+      "iPhone 15 Pro": { display: "6 500 Kč", battery: "2 200 Kč", back: "3 500 Kč", port: "Po domluvě" },
+      "iPhone 15": { display: "5 200 Kč", battery: "1 900 Kč", back: "2 800 Kč", port: "Po domluvě" },
+      "iPhone 14 Pro": { display: "5 500 Kč", battery: "1 800 Kč", back: "2 900 Kč", port: "Po domluvě" },
+      "iPhone 14": { display: "3 800 Kč", battery: "1 500 Kč", back: "2 200 Kč", port: "Po domluvě" },
+      "iPhone 13 Pro": { display: "4 200 Kč", battery: "1 400 Kč", back: "2 400 Kč", port: "Po domluvě" },
+      "iPhone 13": { display: "2 900 Kč", battery: "1 200 Kč", back: "1 900 Kč", port: "Po domluvě" },
+      "iPhone 12 / 12 Pro": { display: "2 400 Kč", battery: "1 100 Kč", back: "1 600 Kč", port: "Po domluvě" },
+      "iPhone 11": { display: "1 600 Kč", battery: "900 Kč", back: "1 300 Kč", port: "Po domluvě" },
+      "iPhone SE (2020/2022)": { display: "1 200 Kč", battery: "800 Kč", back: "Po domluvě", port: "Po domluvě" },
+      "Jiný model iPhone": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" }
     }
-    return `
-      <div class="price-result-item">
-        <span>${label}</span>
-        <strong>${value}</strong>
-      </div>
-    `;
+  },
+  samsung: {
+    name: "Samsung",
+    models: {
+      "Galaxy S24 / S24 Ultra": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" },
+      "Galaxy S23 / S23 Ultra": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" },
+      "Galaxy S22 / S22 Ultra": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" },
+      "Galaxy A54 / A55": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" },
+      "Galaxy A52 / A53": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" },
+      "Jiný model Samsung": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" }
+    }
+  },
+  xiaomi: {
+    name: "Xiaomi",
+    models: {
+      "Redmi Note 13 / Pro": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" },
+      "Redmi Note 12 / Pro": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" },
+      "Xiaomi 13 / 14": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" },
+      "Jiný model Xiaomi": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" }
+    }
+  },
+  motorola: {
+    name: "Motorola",
+    models: {
+      "Motorola Edge": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" },
+      "Motorola Moto G": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" },
+      "Jiný model Motorola": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" }
+    }
+  },
+  huawei: {
+    name: "Huawei",
+    models: {
+      "Huawei P / Nova": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" },
+      "Jiný model Huawei": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" }
+    }
+  },
+  honor: {
+    name: "Honor",
+    models: {
+      "Honor 90 / 200": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" },
+      "Honor Magic": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" },
+      "Jiný model Honor": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" }
+    }
+  },
+  jine: {
+    name: "Jiné značky",
+    models: {
+      "Jiná značka / model": { display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", port: "Po domluvě" }
+    }
   }
+};
+
+// ===== 2. PŘEPÍNÁNÍ JAZYKŮ =====
+let currentLang = "cs";
+
+function setLang(lang, btn) {
+  currentLang = lang;
+  document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+
+  document.querySelectorAll("[data-" + lang + "]").forEach((el) => {
+    el.innerHTML = el.getAttribute("data-" + lang);
+  });
+
+  document.querySelectorAll("[data-placeholder-" + lang + "]").forEach((el) => {
+    el.placeholder = el.getAttribute("data-placeholder-" + lang);
+  });
+}
+
+// ===== 3. CENÍK (KASKÁDOVÝ VÝBĚR) =====
+function onBrandChange(brand) {
+  const modelSelect = document.getElementById("select-model");
+  const resultDiv = document.getElementById("price-result");
+
+  resultDiv.innerHTML = "";
+  modelSelect.innerHTML = "";
+
+  if (!brand || !phoneData[brand]) {
+    modelSelect.disabled = true;
+    modelSelect.innerHTML = '<option value="">— Nejprve vyberte značku —</option>';
+    return;
+  }
+
+  modelSelect.disabled = false;
+  modelSelect.innerHTML = '<option value="">— Vyberte model —</option>';
+
+  Object.keys(phoneData[brand].models).forEach((model) => {
+    const opt = document.createElement("option");
+    opt.value = model;
+    opt.textContent = model;
+    modelSelect.appendChild(opt);
+  });
+}
+
+function onModelChange(model) {
+  const brand = document.getElementById("select-brand").value;
+  const resultDiv = document.getElementById("price-result");
+
+  if (!brand || !model || !phoneData[brand] || !phoneData[brand].models[model]) {
+    resultDiv.innerHTML = "";
+    return;
+  }
+
+  const prices = phoneData[brand].models[model];
+  const makeLink = (val) =>
+    val === "Po domluvě"
+      ? `<a href="#rychly-kontakt" style="color:#0284c7; font-weight:600; text-decoration:underline;">Po domluvě</a>`
+      : `<strong>${val}</strong>`;
 
   resultDiv.innerHTML = `
-    <div class="price-result-card">
-      <h3>${item.model}</h3>
-      <div class="price-result-grid">
-        ${renderPriceItem(t.display, item.display)}
-        ${renderPriceItem(t.battery, item.battery)}
-        ${renderPriceItem(t.back, item.back)}
-        ${renderPriceItem(t.connector, item.connector)}
-        ${renderPriceItem(t.other, item.other)}
+    <div class="card" style="margin-top: 24px; max-width: 680px; margin-left: auto; margin-right: auto;">
+      <h3 style="margin-bottom: 14px; text-align: center;">${phoneData[brand].name} – ${model}</h3>
+      <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; font-size: 1rem;">
+        <div>Výměna displeje</div><div>${makeLink(prices.display)}</div>
+        <div>Výměna baterie</div><div>${makeLink(prices.battery)}</div>
+        <div>Výměna zadního skla</div><div>${makeLink(prices.back)}</div>
+        <div>Nabíjecí konektor</div><div>${makeLink(prices.port)}</div>
       </div>
+      <p style="margin-top: 16px; font-size: 0.9rem; color: #64748b; text-align: center;">
+        Ceny jsou orientační. Přesnou cenu potvrdím po upřesnění závady.
+      </p>
     </div>
   `;
 }
 
-// ===== POPTÁVKOVÝ FORMULÁŘ (KASKÁDA + VLASTNÍ TEXTOVÉ OKNO) =====
+// ===== 4. FORMULÁŘ =====
 function onFormBrandChange(brand) {
-  const modelSelect = document.getElementById('form-model');
-  const customGroup = document.getElementById('custom-device-group');
-  const customInput = document.getElementById('custom-device');
+  const modelSelect = document.getElementById("form-model");
+  const customGroup = document.getElementById("custom-device-group");
+  const customInput = document.getElementById("custom-device");
 
-  customGroup.style.display = 'none';
+  modelSelect.innerHTML = "";
+  customGroup.style.display = "none";
   customInput.required = false;
-  customInput.value = '';
 
-  if (!brand || !priceData[brand]) {
+  if (!brand || !phoneData[brand]) {
     modelSelect.disabled = true;
-    modelSelect.innerHTML = `<option value="">${i18n[currentLang].selectBrandFirst}</option>`;
+    modelSelect.innerHTML = '<option value="">— Nejprve vyberte značku —</option>';
     return;
   }
 
-  const models = priceData[brand];
   modelSelect.disabled = false;
-  modelSelect.innerHTML =
-    `<option value="">${i18n[currentLang].selectModel}</option>` +
-    models.map(item => `<option value="${item.model}">${item.model}</option>`).join('');
+  modelSelect.innerHTML = '<option value="">— Vyberte model —</option>';
 
-  if (models.length === 1) {
-    modelSelect.value = models[0].model;
-    onFormModelChange(models[0].model);
+  Object.keys(phoneData[brand].models).forEach((model) => {
+    const opt = document.createElement("option");
+    opt.value = model;
+    opt.textContent = model;
+    modelSelect.appendChild(opt);
+  });
+
+  if (brand === "jine") {
+    modelSelect.value = "Jiná značka / model";
+    customGroup.style.display = "block";
+    customInput.required = true;
   }
 }
 
-function onFormModelChange(modelVal) {
-  const customGroup = document.getElementById('custom-device-group');
-  const customInput = document.getElementById('custom-device');
+function onFormModelChange(model) {
+  const customGroup = document.getElementById("custom-device-group");
+  const customInput = document.getElementById("custom-device");
 
-  if (
-    modelVal.includes('Jiné') ||
-    modelVal.includes('Ostatní') ||
-    modelVal.includes('Všechny modely')
-  ) {
-    customGroup.style.display = 'block';
+  if ((model && model.toLowerCase().includes("jiný")) || model === "Jiná značka / model") {
+    customGroup.style.display = "block";
     customInput.required = true;
   } else {
-    customGroup.style.display = 'none';
+    customGroup.style.display = "none";
     customInput.required = false;
-    customInput.value = '';
   }
 }
 
-// FAQ rozklikávání
+// ===== 5. FAQ =====
 function toggleFaq(btn) {
-  btn.parentElement.classList.toggle('open');
+  const item = btn.parentElement;
+  const answer = item.querySelector(".faq-a");
+  const sign = btn.querySelector("span:last-child");
+
+  const isOpen = answer.style.display === "block";
+  answer.style.display = isOpen ? "none" : "block";
+  if (sign) sign.textContent = isOpen ? "+" : "−";
 }
 
-// Přepínač jazyků (CZ / EN / UA) pro celou stránku
-function setLang(lang, btn) {
-  currentLang = lang;
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+// ===== 6. POSOUVACÍ OPRAVY (8 DVOJPOLÍČEK, 4 TEČKY + MODAL S ŠIPKAMI) =====
+let currentModalIndex = 0;
 
-  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
-    el.innerHTML = el.getAttribute('data-' + lang);
+function goToGallerySlide(index) {
+  const track = document.getElementById("galleryTrack");
+  if (!track) return;
+  const maxScroll = track.scrollWidth - track.clientWidth;
+  const targetScroll = (maxScroll / 3) * index;
+  track.scrollTo({ left: targetScroll, behavior: "smooth" });
+}
+
+function updateGalleryDots() {
+  const track = document.getElementById("galleryTrack");
+  const dots = document.querySelectorAll(".gallery-dot");
+  if (!track || dots.length === 0) return;
+
+  const maxScroll = track.scrollWidth - track.clientWidth;
+  const progress = maxScroll > 0 ? track.scrollLeft / maxScroll : 0;
+  const activeIndex = Math.round(progress * (dots.length - 1));
+
+  dots.forEach((dot, i) => {
+    dot.classList.toggle("active", i === activeIndex);
   });
+}
 
-  document.querySelectorAll('[data-placeholder-' + lang + ']').forEach(el => {
-    el.placeholder = el.getAttribute('data-placeholder-' + lang);
-  });
+function showModalSlide(index) {
+  const cards = document.querySelectorAll(".gallery-pair");
+  if (!cards.length) return;
 
-  const brand = document.getElementById('select-brand').value;
-  const modelIdx = document.getElementById('select-model').value;
-  if (!brand) {
-    document.getElementById('select-model').innerHTML = `<option value="">${i18n[lang].selectBrandFirst}</option>`;
-  } else if (modelIdx !== '') {
-    onModelChange(modelIdx);
-  }
+  currentModalIndex = (index + cards.length) % cards.length;
+  const card = cards[currentModalIndex];
 
-  const formBrand = document.getElementById('form-brand').value;
-  if (!formBrand) {
-    document.getElementById('form-model').innerHTML = `<option value="">${i18n[lang].selectBrandFirst}</option>`;
+  document.getElementById("modalTitle").innerText = card.querySelector(".pair-title").innerText;
+  document.getElementById("modalImages").innerHTML = card.querySelector(".pair-images").innerHTML;
+
+  const descEl = card.querySelector(".pair-desc");
+  const modalDesc = document.getElementById("modalDesc");
+  if (modalDesc) {
+    modalDesc.innerText = descEl ? descEl.innerText : "";
   }
 }
+
+function openGalleryModal(card) {
+  const cards = Array.from(document.querySelectorAll(".gallery-pair"));
+  currentModalIndex = cards.indexOf(card);
+  showModalSlide(currentModalIndex);
+  document.getElementById("galleryModal").classList.add("open");
+}
+
+function changeModalSlide(direction) {
+  showModalSlide(currentModalIndex + direction);
+}
+
+function closeGalleryModal(event) {
+  const modal = document.getElementById("galleryModal");
+  if (!event || event.target === modal) {
+    modal.classList.remove("open");
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  const modal = document.getElementById("galleryModal");
+  if (!modal || !modal.classList.contains("open")) return;
+  if (e.key === "ArrowLeft") changeModalSlide(-1);
+  if (e.key === "ArrowRight") changeModalSlide(1);
+  if (e.key === "Escape") closeGalleryModal();
+});
