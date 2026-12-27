@@ -7,6 +7,7 @@ const i18n = {
     display: "Displej",
     battery: "Baterie",
     back: "Zadní sklo",
+    connector: "Nabíjecí konektor",
     other: "Jiné opravy",
     byAgreement: "Po domluvě",
     byAgreementText: "Cena opravy je <strong>po domluvě</strong>. Zavolejte nebo napište na"
@@ -17,6 +18,7 @@ const i18n = {
     display: "Screen",
     battery: "Battery",
     back: "Back glass",
+    connector: "Charging port",
     other: "Other repairs",
     byAgreement: "By agreement",
     byAgreementText: "Repair price is <strong>by agreement</strong>. Call or write to"
@@ -27,6 +29,7 @@ const i18n = {
     display: "Дисплей",
     battery: "Батарея",
     back: "Заднє скло",
+    connector: "Роз’єм зарядки",
     other: "Інший ремонт",
     byAgreement: "За домовленістю",
     byAgreementText: "Ціна ремонту <strong>за домовленістю</strong>. Зателефонуйте або напишіть на"
@@ -35,75 +38,75 @@ const i18n = {
 
 const priceData = {
   apple: [
-    { model: "iPhone 16 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 16 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 16 Plus", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 16", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 15 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 15 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 15 Plus", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 15", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 14 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 14 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 14 Plus", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 14", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 13 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 13 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 13", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 13 mini", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 12 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 12 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 12", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 12 mini", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 11 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 11 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone 11", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone XS Max", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone XS", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone XR", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone X", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone SE (2022)", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "iPhone SE (2020)", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Jiné / Další modely Apple", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", other: "Po domluvě" }
+    { model: "iPhone 16 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 16 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 16 Plus", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 16", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 15 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 15 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 15 Plus", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 15", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 14 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 14 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 14 Plus", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 14", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 13 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 13 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 13", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 13 mini", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 12 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 12 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 12", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 12 mini", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 11 Pro Max", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 11 Pro", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone 11", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone XS Max", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone XS", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone XR", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone X", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone SE (2022)", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "iPhone SE (2020)", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Jiné / Další modely Apple", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", connector: "Po domluvě", other: "Po domluvě" }
   ],
   samsung: [
-    { model: "Galaxy S24 Ultra", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy S24+ / S24", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy S23 Ultra", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy S23+ / S23 / S23 FE", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy S22 Ultra / S22+ / S22", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy S21 Ultra / S21+ / S21 / S21 FE", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy S20 / S20 FE / S10", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy A55 / A54 / A53", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy A35 / A34 / A33", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy A25 / A24 / A23", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy A15 / A14 / A13", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Galaxy A52 / A52s / A51", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Jiné / Další modely Samsung", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", other: "Po domluvě" }
+    { model: "Galaxy S24 Ultra", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Galaxy S24+ / S24", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Galaxy S23 Ultra", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Galaxy S23+ / S23 / S23 FE", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Galaxy S22 Ultra / S22+ / S22", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Galaxy S21 Ultra / S21+ / S21 / S21 FE", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Galaxy S20 / S20 FE / S10", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Galaxy A55 / A54 / A53", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Galaxy A35 / A34 / A33", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Galaxy A25 / A24 / A23", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Galaxy A15 / A14 / A13", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Galaxy A52 / A52s / A51", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Jiné / Další modely Samsung", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", connector: "Po domluvě", other: "Po domluvě" }
   ],
   xiaomi: [
-    { model: "Xiaomi 14 / 14 Ultra / 13 / 13T", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Xiaomi 12 / 12T / 11T / 11 Lite", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Redmi Note 13 Pro+ / 13 Pro / 13", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Redmi Note 12 Pro / 12 / 12S", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Redmi Note 11 Pro / 11 / 11S", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Redmi Note 10 Pro / 10 / 9", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Redmi 13C / 12 / 12C / A2 / A3", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "POCO X6 Pro / X6 / X5 Pro / X5", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "POCO F5 / F4 / F3 / M6 Pro / M5", display: "— Kč", battery: "— Kč", back: "— Kč", other: "Po domluvě" },
-    { model: "Jiné / Další modely Xiaomi", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", other: "Po domluvě" }
+    { model: "Xiaomi 14 / 14 Ultra / 13 / 13T", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Xiaomi 12 / 12T / 11T / 11 Lite", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Redmi Note 13 Pro+ / 13 Pro / 13", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Redmi Note 12 Pro / 12 / 12S", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Redmi Note 11 Pro / 11 / 11S", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Redmi Note 10 Pro / 10 / 9", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Redmi 13C / 12 / 12C / A2 / A3", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "POCO X6 Pro / X6 / X5 Pro / X5", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "POCO F5 / F4 / F3 / M6 Pro / M5", display: "— Kč", battery: "— Kč", back: "— Kč", connector: "— Kč", other: "Po domluvě" },
+    { model: "Jiné / Další modely Xiaomi", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", connector: "Po domluvě", other: "Po domluvě" }
   ],
   motorola: [
-    { model: "Všechny modely Motorola", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", other: "Po domluvě" }
+    { model: "Všechny modely Motorola", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", connector: "Po domluvě", other: "Po domluvě" }
   ],
   huawei: [
-    { model: "Všechny modely Huawei", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", other: "Po domluvě" }
+    { model: "Všechny modely Huawei", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", connector: "Po domluvě", other: "Po domluvě" }
   ],
   honor: [
-    { model: "Všechny modely Honor", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", other: "Po domluvě" }
+    { model: "Všechny modely Honor", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", connector: "Po domluvě", other: "Po domluvě" }
   ],
   jine: [
-    { model: "Ostatní značky a modely", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", other: "Po domluvě" }
+    { model: "Ostatní značky a modely", display: "Po domluvě", battery: "Po domluvě", back: "Po domluvě", connector: "Po domluvě", other: "Po domluvě" }
   ]
 };
 
@@ -150,6 +153,7 @@ function onModelChange(modelIndex) {
     item.display === "Po domluvě" &&
     item.battery === "Po domluvě" &&
     item.back === "Po domluvě" &&
+    item.connector === "Po domluvě" &&
     item.other === "Po domluvě";
 
   if (allByAgreement) {
@@ -181,6 +185,10 @@ function onModelChange(modelIndex) {
         <div class="price-result-item">
           <span>${t.back}</span>
           <strong>${translateVal(item.back)}</strong>
+        </div>
+        <div class="price-result-item">
+          <span>${t.connector}</span>
+          <strong>${translateVal(item.connector)}</strong>
         </div>
         <div class="price-result-item">
           <span>${t.other}</span>
@@ -223,7 +231,6 @@ function onFormModelChange(modelVal) {
   const customGroup = document.getElementById('custom-device-group');
   const customInput = document.getElementById('custom-device');
 
-  // Pokud vybere „Jiné“, „Ostatní“ nebo „Všechny modely“, ukáže se okno pro dopsání
   if (
     modelVal.includes('Jiné') ||
     modelVal.includes('Ostatní') ||
@@ -257,7 +264,6 @@ function setLang(lang, btn) {
     el.placeholder = el.getAttribute('data-placeholder-' + lang);
   });
 
-  // Překreslit ceník
   const brand = document.getElementById('select-brand').value;
   const modelIdx = document.getElementById('select-model').value;
   if (!brand) {
@@ -266,7 +272,6 @@ function setLang(lang, btn) {
     onModelChange(modelIdx);
   }
 
-  // Překreslit placeholder ve formuláři, pokud ještě není vybrána značka
   const formBrand = document.getElementById('form-brand').value;
   if (!formBrand) {
     document.getElementById('form-model').innerHTML = `<option value="">${i18n[lang].selectBrandFirst}</option>`;
