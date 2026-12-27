@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>iPonFix | David Vyhnánek – Servis, výkup a prodej telefonů</title>
-  <!-- Favicon (ikonka v záložce prohlížeče) -->
- <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -14,13 +13,11 @@
   <header>
     <div class="top-bar">
       <div class="top-bar-inner">
-        <div data-cs="Mobilní servis iPonFix • Litovel" data-en="iPonFix Mobile Service • Litovel" data-ua="Мобільний сервіс iPonFix • Літовел">
-          Mobilní servis iPonFix • Litovel
-        </div>
+        <div>Mobilní servis iPonFix • Litovel</div>
         <div class="top-bar-right">
           <span class="status-badge">
             <span class="status-dot"></span>
-            <span data-cs="Po předchozí domluvě" data-en="By appointment only" data-ua="За попередньою домовленістю">Po předchozí domluvě</span>
+            <span>Po předchozí domluvě</span>
           </span>
           <span>iponfix@gmail.com</span>
           <a href="tel:+420778449232">+420 778 449 232</a>
@@ -30,20 +27,25 @@
 
     <div class="main-nav">
       <div class="main-nav-inner">
-        <a href="#" class="brand">iPon<span>Fix</span></a>
+                <a href="#" class="brand">
+          <img src="logo.png" alt="iPonFix logo" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">iPon<span>Fix</span></span>
+            <span class="brand-sub">David Vyhnánek</span>
+          </div>
+        </a>
 
-        <!-- Zjednodušené menu (5 hlavních položek) -->
+        <!-- Čisté menu (5 hlavních položek) -->
         <nav class="nav-links">
-          <a href="#opravy" data-cs="Opravy" data-en="Repairs" data-ua="Ремонт">Opravy</a>
-          <a href="#vykup-prodej" data-cs="Výkup & prodej" data-en="Buy & Sell" data-ua="Викуп і продаж">Výkup & prodej</a>
-          <a href="#cenik" data-cs="Ceník" data-en="Pricing" data-ua="Ціни">Ceník</a>
-          <a href="#faq" data-cs="FAQ" data-en="FAQ" data-ua="Часті питання">FAQ</a>
-          <a href="#kontakt" data-cs="Kontakt" data-en="Contact" data-ua="Контакти">Kontakt</a>
+          <a href="#opravy">Opravy</a>
+          <a href="#vykup-prodej">Výkup & prodej</a>
+          <a href="#cenik">Ceník</a>
+          <a href="#faq">FAQ</a>
+          <a href="#kontakt">Kontakt</a>
         </nav>
 
-        <div class="nav-actions" style="display:flex; align-items:center; gap:12px;">
-          <a href="#rychly-kontakt" class="btn-primary" style="padding:8px 14px; font-size:0.9rem; white-space:nowrap;"
-             data-cs="Nezávazná poptávka" data-en="Free Quote" data-ua="Запит">Nezávazná poptávka</a>
+        <div class="nav-actions">
+          <a href="#rychly-kontakt" class="btn-primary nav-cta">Nezávazná poptávka</a>
           <div class="lang-switch">
             <button class="lang-btn active" onclick="setLang('cs', this)">CZ</button>
             <button class="lang-btn" onclick="setLang('en', this)">EN</button>
@@ -54,24 +56,18 @@
     </div>
   </header>
 
-  <!-- ===== HERO ===== -->
+  <!-- ===== HERO (PŮVODNÍ TMAVÁ) ===== -->
   <div class="hero">
     <div class="hero-grid">
       <div>
-        <h1 data-cs="Poctivý servis, výkup a prodej <span>telefonů</span>" data-en="Honest phone repair, buyback & <span>sales</span>" data-ua="Чесний ремонт, викуп і продаж <span>телефонів</span>">
-          Poctivý servis, výkup a prodej <span>telefonů</span>
-        </h1>
-        <p data-cs="Osobní přístup bez call centra, férové jednání a záruka 12 měsíců. Opravy všech značek na Olomoucku (Unčovice, Litovel) i přes Zásilkovnu / poštu."
-           data-en="Personal approach without a call center, fair dealing, and a 12-month warranty. Repairs for all brands in the Olomouc region (Unčovice, Litovel) or by mail."
-           data-ua="Особистий підхід без кол-центру, чесні умови та гарантія 12 місяців. Ремонт усіх брендів у регіоні Оломоуц (Унчовіце, Літовел) або поштою.">
-          Osobní přístup bez call centra, férové jednání a záruka 12 měsíců. Opravy všech značek na Olomoucku (Unčovice, Litovel) i přes Zásilkovnu / poštu.
-        </p>
+        <h1>Poctivý servis, výkup a prodej <span>telefonů</span></h1>
+        <p>Osobní přístup bez call centra, férové jednání a záruka 12 měsíců. Opravy všech značek na Olomoucku (Unčovice, Litovel) i přes Zásilkovnu / poštu.</p>
         <div class="hero-buttons">
-          <a href="#rychly-kontakt" class="btn-primary" data-cs="Nezávazně poptat opravu" data-en="Request a Repair" data-ua="Замовити ремонт">Nezávazně poptat opravu</a>
-          <a href="#cenik" class="btn-outline" data-cs="Orientační ceník" data-en="Pricing" data-ua="Орієнтовні ціни">Orientační ceník</a>
+          <a href="#rychly-kontakt" class="btn-primary">Nezávazně poptat opravu</a>
+          <a href="#cenik" class="btn-outline">Orientační ceník</a>
         </div>
       </div>
-      <div class="photo-placeholder" data-cs="[Místo pro vlastní fotku – David u opravy telefonu / dílna]" data-en="[Photo placeholder – David repairing a phone / workshop]" data-ua="[Місце для власного фото – Давид ремонтує телефон / майстерня]">
+      <div class="photo-placeholder">
         [Místo pro vlastní fotku – David u opravy telefonu / dílna]
       </div>
     </div>
@@ -82,61 +78,129 @@
     <div class="container">
       <div class="section-header">
         <span class="section-label">iPonFix</span>
-        <h2 data-cs="Služby" data-en="Services" data-ua="Послуги">Služby</h2>
-        <p data-cs="Vše řešíte přímo se mnou – férově, rychle a s důrazem na kvalitu." data-en="You deal directly with me – fairly, quickly, and with an emphasis on quality." data-ua="Усі питання вирішуєте напряму зі мною – чесно, швидко та якісно.">
-          Vše řešíte přímo se mnou – férově, rychle a s důrazem na kvalitu.
-        </p>
+        <h2>Služby</h2>
+        <p>Vše řešíte přímo se mnou – férově, rychle a s důrazem na kvalitu.</p>
       </div>
       <div class="grid-4">
         <div class="card">
-          <h3 data-cs="Servis na počkání" data-en="While-you-wait Service" data-ua="Ремонт при вас">Servis na počkání</h3>
-          <p data-cs="U běžných oprav (například výměna baterie nebo displeje) možnost opravy na počkání po předchozí domluvě." data-en="Common repairs (like battery or screen replacement) can often be done while you wait by appointment." data-ua="Типові ремонти (наприклад, заміна батареї або дисплея) можна виконати при вас за попередньою домовленістю.">
-            U běžných oprav (například výměna baterie nebo displeje) možnost opravy na počkání po předchozí domluvě.
-          </p>
+          <h3>Servis na počkání</h3>
+          <p>U běžných oprav (například výměna baterie nebo displeje) možnost opravy na počkání po předchozí domluvě.</p>
         </div>
         <div class="card">
-          <h3 data-cs="Výkup a prodej" data-en="Buyback & Sales" data-ua="Викуп і продаж">Výkup a prodej</h3>
-          <p data-cs="Vykupuji funkční i poškozené telefony za férovou cenu. Prověřené kusy prodávám přes Bazoš a Facebook Marketplace." data-en="I buy working and damaged phones for a fair price. Tested devices are sold on Bazoš and Facebook Marketplace." data-ua="Викуповую робочі та пошкоджені телефони за чесною ціною. Перевірені пристрої продаю на Bazoš та Facebook Marketplace.">
-            Vykupuji funkční i poškozené telefony za férovou cenu. Prověřené kusy prodávám přes Bazoš a Facebook Marketplace.
-          </p>
+          <h3>Výkup a prodej</h3>
+          <p>Vykupuji funkční i poškozené telefony za férovou cenu. Prověřené kusy prodávám přes Bazoš a Facebook Marketplace.</p>
         </div>
         <div class="card">
-          <h3 data-cs="Osobně i poštou" data-en="In Person & By Mail" data-ua="Особисто та поштою">Osobně i poštou</h3>
-          <p data-cs="Osobní předání v Unčovicích u Litovle (Olomoucko). Pokud jste z daleka, telefon můžete bez problému poslat poštou." data-en="Personal handover in Unčovice near Litovel (Olomouc region). If you are far away, you can easily ship the phone." data-ua="Особиста передача в Унчовіце біля Літовела (Оломоуцький край). Якщо ви далеко, телефон можна без проблем надіслати поштою.">
-            Osobní předání v Unčovicích u Litovle (Olomoucko). Pokud jste z daleka, telefon můžete bez problému poslat poštou.
-          </p>
+          <h3>Osobně i poštou</h3>
+          <p>Osobní předání v Unčovicích u Litovle (Olomoucko). Pokud jste z daleka, telefon můžete bez problému poslat poštou.</p>
         </div>
         <div class="card">
-          <h3 data-cs="Diagnostika" data-en="Diagnostics" data-ua="Діагностика">Diagnostika</h3>
-          <p data-cs="Pečlivá kontrola závady před každou opravou, abyste vždy věděli, co se s telefonem děje a kolik bude oprava stát." data-en="Careful inspection before every repair so you always know what is wrong and how much it will cost." data-ua="Ретельна перевірка перед кожним ремонтом, щоб ви завжди знали причину несправності та вартість ремонту.">
-            Pečlivá kontrola závady před každou opravou, abyste vždy věděli, co se s telefonem děje a kolik bude oprava stát.
-          </p>
+          <h3>Diagnostika</h3>
+          <p>Pečlivá kontrola závady před každou opravou, abyste vždy věděli, co se s telefonem děje a kolik bude oprava stát.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== 2. OPRAVY (10 rámečků) ===== -->
+  <!-- ===== 2. OPRAVY + UKÁZKY PŘED/PO (8 DVOJPOLÍČEK, 4 TEČKY) ===== -->
   <section id="opravy" class="section-gray">
     <div class="container">
       <div class="section-header">
-        <span class="section-label" data-cs="Všechny značky" data-en="All Brands" data-ua="Усі бренди">Všechny značky</span>
-        <h2 data-cs="Opravy" data-en="Repairs" data-ua="Ремонт">Opravy</h2>
-        <p data-cs="Opravuji iPhone (Apple), Samsung, Xiaomi a další značky mobilních telefonů. Na všechny opravy platí záruka 12 měsíců." data-en="I repair iPhone (Apple), Samsung, Xiaomi, and other mobile phone brands. All repairs come with a 12-month warranty." data-ua="Ремонтую iPhone (Apple), Samsung, Xiaomi та інші бренди мобільних телефонів. На всі ремонти діє гарантія 12 місяців.">
-          Opravuji iPhone (Apple), Samsung, Xiaomi a další značky mobilních telefonů. Na všechny opravy platí záruka 12 měsíců.
-        </p>
+        <span class="section-label">Všechny značky</span>
+        <h2>Opravy</h2>
+        <p>Opravuji iPhone (Apple), Samsung, Xiaomi a další značky se zárukou 12 měsíců. Kliknutím na kteroukoli opravu si obě fotky zvětšíte.</p>
       </div>
-      <div class="grid-5">
-        <div class="card"><h3 data-cs="Výměna displeje" data-en="Screen Replacement" data-ua="Заміна дисплея">Výměna displeje</h3><p data-cs="Oprava telefonu" data-en="Phone repair" data-ua="Ремонт телефону">Oprava telefonu</p></div>
-        <div class="card"><h3 data-cs="Výměna baterie" data-en="Battery Replacement" data-ua="Заміна батареї">Výměna baterie</h3><p data-cs="Oprava telefonu" data-en="Phone repair" data-ua="Ремонт телефону">Oprava telefonu</p></div>
-        <div class="card"><h3 data-cs="Zadní sklo" data-en="Back Glass" data-ua="Заднє скло">Zadní sklo</h3><p data-cs="Oprava telefonu" data-en="Phone repair" data-ua="Ремонт телефону">Oprava telefonu</p></div>
-        <div class="card"><h3 data-cs="Oprava 4" data-en="Repair 4" data-ua="Ремонт 4">Oprava 4</h3><p data-cs="Oprava telefonu" data-en="Phone repair" data-ua="Ремонт телефону">Oprava telefonu</p></div>
-        <div class="card"><h3 data-cs="Oprava 5" data-en="Repair 5" data-ua="Ремонт 5">Oprava 5</h3><p data-cs="Oprava telefonu" data-en="Phone repair" data-ua="Ремонт телефону">Oprava telefonu</p></div>
-        <div class="card"><h3 data-cs="Oprava 6" data-en="Repair 6" data-ua="Ремонт 6">Oprava 6</h3><p data-cs="Oprava telefonu" data-en="Phone repair" data-ua="Ремонт телефону">Oprava telefonu</p></div>
-        <div class="card"><h3 data-cs="Oprava 7" data-en="Repair 7" data-ua="Ремонт 7">Oprava 7</h3><p data-cs="Oprava telefonu" data-en="Phone repair" data-ua="Ремонт телефону">Oprava telefonu</p></div>
-        <div class="card"><h3 data-cs="Oprava 8" data-en="Repair 8" data-ua="Ремонт 8">Oprava 8</h3><p data-cs="Oprava telefonu" data-en="Phone repair" data-ua="Ремонт телефону">Oprava telefonu</p></div>
-        <div class="card"><h3 data-cs="Oprava 9" data-en="Repair 9" data-ua="Ремонт 9">Oprava 9</h3><p data-cs="Oprava telefonu" data-en="Phone repair" data-ua="Ремонт телефону">Oprava telefonu</p></div>
-        <div class="card"><h3 data-cs="Oprava 10" data-en="Repair 10" data-ua="Ремонт 10">Oprava 10</h3><p data-cs="Oprava telefonu" data-en="Phone repair" data-ua="Ремонт телефону">Oprava telefonu</p></div>
+
+      <div class="gallery-wrapper">
+        <div class="gallery-track" id="galleryTrack" onscroll="updateGalleryDots()">
+          <!-- 1. dvojpolíčko -->
+          <div class="gallery-pair" onclick="openGalleryModal(this)">
+            <h3 class="pair-title">Výměna displeje</h3>
+            <div class="pair-images">
+              <div class="pair-slot" data-label="Před"><div class="photo-placeholder">[1 – Před]</div></div>
+              <div class="pair-slot" data-label="Po"><div class="photo-placeholder">[1 – Po]</div></div>
+            </div>
+            <p class="pair-desc">iPhone 13 – výměna rozbitého displeje včetně přenesení True Tone.</p>
+          </div>
+
+          <!-- 2. dvojpolíčko -->
+          <div class="gallery-pair" onclick="openGalleryModal(this)">
+            <h3 class="pair-title">Výměna zadního skla</h3>
+            <div class="pair-images">
+              <div class="pair-slot" data-label="Před"><div class="photo-placeholder">[2 – Před]</div></div>
+              <div class="pair-slot" data-label="Po"><div class="photo-placeholder">[2 – Po]</div></div>
+            </div>
+            <p class="pair-desc">Precizní výměna prasklého zadního skla bez poškození rámečku.</p>
+          </div>
+
+          <!-- 3. dvojpolíčko -->
+          <div class="gallery-pair" onclick="openGalleryModal(this)">
+            <h3 class="pair-title">Výměna baterie</h3>
+            <div class="pair-images">
+              <div class="pair-slot" data-label="Před"><div class="photo-placeholder">[3 – Před]</div></div>
+              <div class="pair-slot" data-label="Po"><div class="photo-placeholder">[3 – Po]</div></div>
+            </div>
+            <p class="pair-desc">Nová baterie se 100% kondicí a dlouhou výdrží na jedno nabití.</p>
+          </div>
+
+          <!-- 4. dvojpolíčko -->
+          <div class="gallery-pair" onclick="openGalleryModal(this)">
+            <h3 class="pair-title">Oprava 4</h3>
+            <div class="pair-images">
+              <div class="pair-slot" data-label="Před"><div class="photo-placeholder">[4 – Před]</div></div>
+              <div class="pair-slot" data-label="Po"><div class="photo-placeholder">[4 – Po]</div></div>
+            </div>
+            <p class="pair-desc">Sem doplň krátký popis této opravy.</p>
+          </div>
+
+          <!-- 5. dvojpolíčko -->
+          <div class="gallery-pair" onclick="openGalleryModal(this)">
+            <h3 class="pair-title">Oprava 5</h3>
+            <div class="pair-images">
+              <div class="pair-slot" data-label="Před"><div class="photo-placeholder">[5 – Před]</div></div>
+              <div class="pair-slot" data-label="Po"><div class="photo-placeholder">[5 – Po]</div></div>
+            </div>
+            <p class="pair-desc">Sem doplň krátký popis této opravy.</p>
+          </div>
+
+          <!-- 6. dvojpolíčko -->
+          <div class="gallery-pair" onclick="openGalleryModal(this)">
+            <h3 class="pair-title">Oprava 6</h3>
+            <div class="pair-images">
+              <div class="pair-slot" data-label="Před"><div class="photo-placeholder">[6 – Před]</div></div>
+              <div class="pair-slot" data-label="Po"><div class="photo-placeholder">[6 – Po]</div></div>
+            </div>
+            <p class="pair-desc">Sem doplň krátký popis této opravy.</p>
+          </div>
+
+          <!-- 7. dvojpolíčko -->
+          <div class="gallery-pair" onclick="openGalleryModal(this)">
+            <h3 class="pair-title">Oprava 7</h3>
+            <div class="pair-images">
+              <div class="pair-slot" data-label="Před"><div class="photo-placeholder">[7 – Před]</div></div>
+              <div class="pair-slot" data-label="Po"><div class="photo-placeholder">[7 – Po]</div></div>
+            </div>
+            <p class="pair-desc">Sem doplň krátký popis této opravy.</p>
+          </div>
+
+          <!-- 8. dvojpolíčko -->
+          <div class="gallery-pair" onclick="openGalleryModal(this)">
+            <h3 class="pair-title">Oprava 8</h3>
+            <div class="pair-images">
+              <div class="pair-slot" data-label="Před"><div class="photo-placeholder">[8 – Před]</div></div>
+              <div class="pair-slot" data-label="Po"><div class="photo-placeholder">[8 – Po]</div></div>
+            </div>
+            <p class="pair-desc">Sem doplň krátký popis této opravy.</p>
+          </div>
+        </div>
+
+        <!-- 4 tečky pro posouvání -->
+        <div class="gallery-dots" id="galleryDots">
+          <button class="gallery-dot active" onclick="goToGallerySlide(0)" aria-label="1. část oprav"></button>
+          <button class="gallery-dot" onclick="goToGallerySlide(1)" aria-label="2. část oprav"></button>
+          <button class="gallery-dot" onclick="goToGallerySlide(2)" aria-label="3. část oprav"></button>
+          <button class="gallery-dot" onclick="goToGallerySlide(3)" aria-label="4. část oprav"></button>
+        </div>
       </div>
     </div>
   </section>
@@ -145,26 +209,20 @@
   <section id="vykup-prodej" class="section-white">
     <div class="container">
       <div class="section-header">
-        <span class="section-label" data-cs="Férové nacenění" data-en="Fair Valuation" data-ua="Чесна оцінка">Férové nacenění</span>
-        <h2 data-cs="Výkup a prodej" data-en="Buy & Sell" data-ua="Викуп і продаж">Výkup a prodej</h2>
-        <p data-cs="Chcete prodat starý nebo poškozený telefon, nebo hledáte ověřený použitý kus?" data-en="Looking to sell an old or damaged phone, or searching for a tested used device?" data-ua="Хочете продати старий або пошкоджений телефон чи шукаєте перевірений вживаний пристрій?">
-          Chcete prodat starý nebo poškozený telefon, nebo hledáte ověřený použitý kus?
-        </p>
+        <span class="section-label">Férové nacenění</span>
+        <h2>Výkup a prodej</h2>
+        <p>Chcete prodat starý nebo poškozený telefon, nebo hledáte ověřený použitý kus?</p>
       </div>
       <div class="grid-2">
         <div class="card">
-          <h3 data-cs="Výkup telefonů" data-en="Phone Buyback" data-ua="Викуп телефонів">Výkup telefonů</h3>
-          <p data-cs="Vykupuji funkční i rozbité telefony (prasklý displej, slabá baterie apod.). Pošlete model a stav přes formulář níže a zdarma vám ho nacením." data-en="I buy working and broken phones (cracked screen, weak battery, etc.). Send the model and condition via the form below for a free quote." data-ua="Викуповую робочі та пошкоджені телефони (розбитий дисплей, слабка батарея тощо). Надішліть модель і стан через форму нижче для безкоштовної оцінки.">
-            Vykupuji funkční i rozbité telefony (prasklý displej, slabá baterie apod.). Pošlete model a stav přes formulář níže a zdarma vám ho nacením.
-          </p>
+          <h3>Výkup telefonů</h3>
+          <p>Vykupuji funkční i rozbité telefony (prasklý displej, slabá baterie apod.). Pošlete model a stav přes formulář níže a zdarma vám ho nacením.</p>
         </div>
         <div class="card">
-          <h3 data-cs="Prodej prověřených kusů" data-en="Tested Phones for Sale" data-ua="Продаж перевірених телефонів">Prodej prověřených kusů</h3>
-          <p data-cs="Aktuální nabídku telefonů, které mám zrovna skladem, najdete na mých profilech:" data-en="You can find the current offer of phones currently in stock on my profiles:" data-ua="Актуальні пропозиції телефонів, які зараз є в наявності, ви знайдете в моїх профілях:">
-            Aktuální nabídku telefonů, které mám zrovna skladem, najdete na mých profilech:
-          </p>
+          <h3>Prodej prověřených kusů</h3>
+          <p>Aktuální nabídku telefonů, které mám zrovna skladem, najdete na mých profilech:</p>
           <div class="market-links">
-            <a href="https://www.bazos.cz/hodnoceni.php?idmail=19163070&idphone=19145438&jmeno=David+V." target="_blank" rel="noopener" class="btn-market" data-cs="Inzeráty na Bazoši ↗" data-en="Listings on Bazoš ↗" data-ua="Оголошення на Bazoš ↗">Inzeráty na Bazoši ↗</a>
+            <a href="https://www.bazos.cz/hodnoceni.php?idmail=19163070&idphone=19145438&jmeno=David+V." target="_blank" rel="noopener" class="btn-market">Inzeráty na Bazoši ↗</a>
             <a href="https://www.facebook.com/marketplace/profile/100007684262008/?ref=permalink" target="_blank" rel="noopener" class="btn-market">Facebook Marketplace ↗</a>
           </div>
         </div>
@@ -176,75 +234,63 @@
   <section id="postup" class="section-gray">
     <div class="container">
       <div class="section-header">
-        <span class="section-label" data-cs="Jak to funguje" data-en="How it works" data-ua="Як це працює">Jak to funguje</span>
-        <h2 data-cs="Postup" data-en="Process" data-ua="Процес">Postup</h2>
-        <p data-cs="Jednoduchý a transparentní postup krok za krokem." data-en="A simple and transparent step-by-step process." data-ua="Простий і прозорий процес крок за кроком.">
-          Jednoduchý a transparentní postup krok za krokem.
-        </p>
+        <span class="section-label">Jak to funguje</span>
+        <h2>Postup</h2>
+        <p>Jednoduchý a transparentní postup krok za krokem.</p>
       </div>
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-num">01</div>
-          <h3 data-cs="Nezávazná poptávka" data-en="Free Inquiry" data-ua="Безкоштовний запит">Nezávazná poptávka</h3>
-          <p data-cs="Napíšete přes formulář, zavoláte nebo pošlete zprávu s modelem a závadou." data-en="Fill out the form, call, or send a message with your model and issue." data-ua="Напишіть через форму, зателефонуйте або надішліть повідомлення з моделлю та описом проблеми.">
-            Napíšete přes formulář, zavoláte nebo pošlete zprávu s modelem a závadou.
-          </p>
+          <h3>Nezávazná poptávka</h3>
+          <p>Napíšete přes formulář, zavoláte nebo pošlete zprávu s modelem a závadou.</p>
         </div>
         <div class="step-card">
           <div class="step-num">02</div>
-          <h3 data-cs="Nacenění a domluva" data-en="Quote & Scheduling" data-ua="Оцінка та домовленість">Nacenění a domluva</h3>
-          <p data-cs="Sdělím vám přesnou cenu i čas opravy a domluvíme termín předání nebo odeslání." data-en="I will give you the exact price and time estimate, and we will arrange drop-off or shipping." data-ua="Я повідомлю точну ціну та час ремонту, і ми домовимося про передачу або відправлення.">
-            Sdělím vám přesnou cenu i čas opravy a domluvíme termín předání nebo odeslání.
-          </p>
+          <h3>Nacenění a domluva</h3>
+          <p>Sdělím vám přesnou cenu i čas opravy a domluvíme termín předání nebo odeslání.</p>
         </div>
         <div class="step-card">
           <div class="step-num">03</div>
-          <h3 data-cs="Oprava" data-en="Repair" data-ua="Ремонт">Oprava</h3>
-          <p data-cs="Telefon pečlivě opravím a otestuji. Běžné opravy často zvládnu i na počkání." data-en="I carefully repair and test your phone. Common repairs are often done while you wait." data-ua="Ретельно ремонтую та тестую телефон. Звичайні ремонти часто роблю при вас.">
-            Telefon pečlivě opravím a otestuji. Běžné opravy často zvládnu i na počkání.
-          </p>
+          <h3>Oprava</h3>
+          <p>Telefon pečlivě opravím a otestuji. Běžné opravy často zvládnu i na počkání.</p>
         </div>
         <div class="step-card">
           <div class="step-num">04</div>
-          <h3 data-cs="Předání se zárukou" data-en="Handover & Warranty" data-ua="Передача з гарантією">Předání se zárukou</h3>
-          <p data-cs="Vyzkoušíte si telefon a dostanete záruku 12 měsíců na provedenou práci." data-en="You test the phone and receive a 12-month warranty on the repair work." data-ua="Ви перевіряєте телефон і отримуєте гарантію 12 місяців на виконану роботу.">
-            Vyzkoušíte si telefon a dostanete záruku 12 měsíců na provedenou práci.
-          </p>
+          <h3>Předání se zárukou</h3>
+          <p>Vyzkoušíte si telefon a dostanete záruku 12 měsíců na provedenou práci.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== 5. CENÍK (KASKÁDOVÝ VÝBĚR: ZNAČKA -> MODEL -> CENA) ===== -->
+  <!-- ===== 5. CENÍK ===== -->
   <section id="cenik" class="section-white">
     <div class="container">
       <div class="section-header">
-        <span class="section-label" data-cs="Orientační ceny" data-en="Estimated Prices" data-ua="Орієнтовні ціни">Orientační ceny</span>
-        <h2 data-cs="Ceník" data-en="Pricing" data-ua="Ціни">Ceník</h2>
-        <p data-cs="Vyberte značku a konkrétní model telefonu pro zobrazení orientačních cen oprav." data-en="Select the brand and specific phone model to see estimated repair prices." data-ua="Виберіть бренд і конкретну модель телефону, щоб переглянути орієнтовні ціни на ремонт.">
-          Vyberte značku a konkrétní model telefonu pro zobrazení orientačních cen oprav.
-        </p>
+        <span class="section-label">Orientační ceny</span>
+        <h2>Ceník</h2>
+        <p>Vyberte značku a konkrétní model telefonu pro zobrazení orientačních cen oprav.</p>
       </div>
 
       <div class="price-selectors">
         <div class="form-group" style="margin-bottom: 0;">
-          <label for="select-brand" data-cs="1. Vyberte značku" data-en="1. Select brand" data-ua="1. Виберіть бренд">1. Vyberte značku</label>
+          <label for="select-brand">1. Vyberte značku</label>
           <select id="select-brand" onchange="onBrandChange(this.value)">
-            <option value="" data-cs="— Vyberte značku —" data-en="— Select brand —" data-ua="— Виберіть бренд —">— Vyberte značku —</option>
+            <option value="">— Vyberte značku —</option>
             <option value="apple">Apple (iPhone)</option>
             <option value="samsung">Samsung</option>
             <option value="xiaomi">Xiaomi</option>
             <option value="motorola">Motorola</option>
             <option value="huawei">Huawei</option>
             <option value="honor">Honor</option>
-            <option value="jine" data-cs="Jiné značky" data-en="Other brands" data-ua="Інші бренди">Jiné značky</option>
+            <option value="jine">Jiné značky</option>
           </select>
         </div>
 
         <div class="form-group" style="margin-bottom: 0;">
-          <label for="select-model" data-cs="2. Vyberte model" data-en="2. Select model" data-ua="2. Виберіть модель">2. Vyberte model</label>
+          <label for="select-model">2. Vyberte model</label>
           <select id="select-model" onchange="onModelChange(this.value)" disabled>
-            <option value="" data-cs="— Nejprve vyberte značku —" data-en="— Select brand first —" data-ua="— Спочатку виберіть бренд —">— Nejprve vyberte značku —</option>
+            <option value="">— Nejprve vyberte značku —</option>
           </select>
         </div>
       </div>
@@ -253,170 +299,142 @@
     </div>
   </section>
 
-  <!-- ===== 6. ČASTÉ DOTAZY (8 okének) ===== -->
+  <!-- ===== 6. ČASTÉ DOTAZY ===== -->
   <section id="faq" class="section-gray">
     <div class="container" style="max-width: 820px;">
       <div class="section-header">
         <span class="section-label">FAQ</span>
-        <h2 data-cs="Časté dotazy" data-en="FAQ" data-ua="Часті питання">Časté dotazy</h2>
+        <h2>Časté dotazy</h2>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">
-          <span data-cs="Jak dlouho oprava trvá?" data-en="How long does a repair take?" data-ua="Скільки часу займає ремонт?">Jak dlouho oprava trvá?</span><span>+</span>
+          <span>Jak dlouho oprava trvá?</span><span>+</span>
         </button>
-        <div class="faq-a" data-cs="Základní opravy (například výměna baterie nebo displeje) dělám po domluvě klidně i na počkání. Složitější opravy obvykle do 1–2 pracovních dnů." data-en="Basic repairs (e.g., battery or screen replacement) can be done while you wait by appointment. More complex repairs usually take 1–2 business days." data-ua="Базові ремонти (наприклад, заміна батареї або дисплея) за домовленістю роблю навіть при вас. Складніші ремонти зазвичай займають 1–2 робочі дні.">
+        <div class="faq-a">
           Základní opravy (například výměna baterie nebo displeje) dělám po domluvě klidně i na počkání. Složitější opravy obvykle do 1–2 pracovních dnů.
         </div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">
-          <span data-cs="Musím se objednat předem?" data-en="Do I need to book in advance?" data-ua="Чи потрібно записуватися заздалегідь?">Musím se objednat předem?</span><span>+</span>
+          <span>Musím se objednat předem?</span><span>+</span>
         </button>
-        <div class="faq-a" data-cs="Ano, prosím vždy o předchozí domluvu telefonicky nebo přes zprávy, protože servis provozuji jako vedlejší činnost." data-en="Yes, please always schedule in advance by phone or message." data-ua="Так, будь ласка, завжди домовляйтеся заздалегідь телефоном або через повідомлення.">
+        <div class="faq-a">
           Ano, prosím vždy o předchozí domluvu telefonicky nebo přes zprávy, protože servis provozuji jako vedlejší činnost.
         </div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">
-          <span data-cs="Jakou dáváte záruku?" data-en="What warranty do you provide?" data-ua="Яку гарантію ви надаєте?">Jakou dáváte záruku?</span><span>+</span>
+          <span>Jakou dáváte záruku?</span><span>+</span>
         </button>
-        <div class="faq-a" data-cs="Na provedené opravy i prodej poskytuji záruku 12 měsíců." data-en="I provide a 12-month warranty on both repairs and sold devices." data-ua="На виконані ремонти та продані пристрої надаю гарантію 12 місяців.">
+        <div class="faq-a">
           Na provedené opravy i prodej poskytuji záruku 12 měsíců.
         </div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)"><span data-cs="Dotaz 4 (doplní se)" data-en="Question 4 (to be added)" data-ua="Питання 4 (буде додано)">Dotaz 4 (doplní se)</span><span>+</span></button>
-        <div class="faq-a" data-cs="Sem si pak doplníš odpověď." data-en="Answer placeholder." data-ua="Місце для відповіді.">Sem si pak doplníš odpověď.</div>
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Dotaz 4 (doplní se)</span><span>+</span></button>
+        <div class="faq-a">Sem si pak doplníš odpověď.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)"><span data-cs="Dotaz 5 (doplní se)" data-en="Question 5 (to be added)" data-ua="Питання 5 (буде додано)">Dotaz 5 (doplní se)</span><span>+</span></button>
-        <div class="faq-a" data-cs="Sem si pak doplníš odpověď." data-en="Answer placeholder." data-ua="Місце для відповіді.">Sem si pak doplníš odpověď.</div>
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Dotaz 5 (doplní se)</span><span>+</span></button>
+        <div class="faq-a">Sem si pak doplníš odpověď.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)"><span data-cs="Dotaz 6 (doplní se)" data-en="Question 6 (to be added)" data-ua="Питання 6 (буде додано)">Dotaz 6 (doplní se)</span><span>+</span></button>
-        <div class="faq-a" data-cs="Sem si pak doplníš odpověď." data-en="Answer placeholder." data-ua="Місце для відповіді.">Sem si pak doplníš odpověď.</div>
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Dotaz 6 (doplní se)</span><span>+</span></button>
+        <div class="faq-a">Sem si pak doplníš odpověď.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)"><span data-cs="Dotaz 7 (doplní se)" data-en="Question 7 (to be added)" data-ua="Питання 7 (буде додано)">Dotaz 7 (doplní se)</span><span>+</span></button>
-        <div class="faq-a" data-cs="Sem si pak doplníš odpověď." data-en="Answer placeholder." data-ua="Місце для відповіді.">Sem si pak doplníš odpověď.</div>
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Dotaz 7 (doplní se)</span><span>+</span></button>
+        <div class="faq-a">Sem si pak doplníš odpověď.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)"><span data-cs="Dotaz 8 (doplní se)" data-en="Question 8 (to be added)" data-ua="Питання 8 (буде додано)">Dotaz 8 (doplní se)</span><span>+</span></button>
-        <div class="faq-a" data-cs="Sem si pak doplníš odpověď." data-en="Answer placeholder." data-ua="Місце для відповіді.">Sem si pak doplníš odpověď.</div>
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Dotaz 8 (doplní se)</span><span>+</span></button>
+        <div class="faq-a">Sem si pak doplníš odpověď.</div>
       </div>
     </div>
   </section>
 
-  <!-- ===== 7. RYCHLÝ KONTAKT / NEZÁVAZNÁ POPTÁVKA (FORMSUBMIT.CO + KASKÁDA + PŘESMĚROVÁNÍ) ===== -->
+  <!-- ===== 7. RYCHLÝ KONTAKT / NEZÁVAZNÁ POPTÁVKA ===== -->
   <section id="rychly-kontakt" class="section-white">
     <div class="container">
       <div class="section-header">
-        <span class="section-label" data-cs="Formulář" data-en="Form" data-ua="Форма">Formulář</span>
-        <h2 data-cs="Nezávazná poptávka" data-en="Free Quote" data-ua="Безкоштовний запит">Nezávazná poptávka</h2>
-        <p data-cs="Vyplňte základní údaje a ozvu se vám s cenou a možností domluvy." data-en="Fill in the basic details and I will get back to you with a price and scheduling options." data-ua="Заповніть основні дані, і я зв’яжуся з вами з ціною та варіантами домовленості.">
-          Vyplňte základní údaje a ozvu se vám s cenou a možností domluvy.
-        </p>
+        <span class="section-label">Formulář</span>
+        <h2>Nezávazná poptávka</h2>
+        <p>Vyplňte základní údaje a ozvu se vám s cenou a možností domluvy.</p>
       </div>
       <div class="form-card">
         <form action="https://formsubmit.co/iponfix@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="Nová poptávka z webu iPonFix!" />
           <input type="hidden" name="_captcha" value="false" />
-          <!-- Přesměrování zpět na web po odeslání (změň na svou novou doménu, až ji připojíš) -->
           <input type="hidden" name="_next" value="https://iponfix.netlify.app/#rychly-kontakt" />
 
           <div class="form-row">
             <div class="form-group">
-              <label for="form-brand"><span data-cs="Značka zařízení" data-en="Device brand" data-ua="Бренд пристрою">Značka zařízení</span> <span class="req">*</span></label>
+              <label for="form-brand">Značka zařízení <span class="req">*</span></label>
               <select id="form-brand" name="Značka" onchange="onFormBrandChange(this.value)" required>
-                <option value="" data-cs="— Vyberte značku —" data-en="— Select brand —" data-ua="— Виберіть бренд —">— Vyberte značku —</option>
+                <option value="">— Vyberte značku —</option>
                 <option value="apple">Apple (iPhone)</option>
                 <option value="samsung">Samsung</option>
                 <option value="xiaomi">Xiaomi</option>
                 <option value="motorola">Motorola</option>
                 <option value="huawei">Huawei</option>
                 <option value="honor">Honor</option>
-                <option value="jine" data-cs="Jiné značky" data-en="Other brands" data-ua="Інші бренди">Jiné značky</option>
+                <option value="jine">Jiné značky</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="form-model"><span data-cs="Model zařízení" data-en="Device model" data-ua="Модель пристрою">Model zařízení</span> <span class="req">*</span></label>
+              <label for="form-model">Model zařízení <span class="req">*</span></label>
               <select id="form-model" name="Model" onchange="onFormModelChange(this.value)" disabled required>
-                <option value="" data-cs="— Nejprve vyberte značku —" data-en="— Select brand first —" data-ua="— Спочатку виберіть бренд —">— Nejprve vyberte značku —</option>
+                <option value="">— Nejprve vyberte značku —</option>
               </select>
             </div>
           </div>
 
           <div class="form-group" id="custom-device-group" style="display: none;">
-            <label for="custom-device"><span data-cs="Napište přesnou značku / model" data-en="Enter exact brand / model" data-ua="Вкажіть точний бренд / модель">Napište přesnou značku / model</span> <span class="req">*</span></label>
-            <input type="text" id="custom-device" name="Vlastní značka / model"
-              placeholder="Např. Google Pixel 8 Pro nebo Realme 11"
-              data-placeholder-cs="Např. Google Pixel 8 Pro nebo Realme 11"
-              data-placeholder-en="E.g. Google Pixel 8 Pro or Realme 11"
-              data-placeholder-ua="Напр. Google Pixel 8 Pro або Realme 11" />
+            <label for="custom-device">Napište přesnou značku / model <span class="req">*</span></label>
+            <input type="text" id="custom-device" name="Vlastní značka / model" placeholder="Např. Google Pixel 8 Pro nebo Realme 11" />
           </div>
 
           <div class="form-group">
-            <label><span data-cs="Typ opravy" data-en="Repair type" data-ua="Тип ремонту">Typ opravy</span> <span class="req">*</span></label>
+            <label>Typ opravy <span class="req">*</span></label>
             <select name="Typ opravy" required>
-              <option value="Výměna displeje" data-cs="Výměna displeje" data-en="Screen replacement" data-ua="Заміна дисплея">Výměna displeje</option>
-              <option value="Výměna baterie" data-cs="Výměna baterie" data-en="Battery replacement" data-ua="Заміна батареї">Výměna baterie</option>
-              <option value="Výměna zadního skla" data-cs="Výměna zadního skla" data-en="Back glass replacement" data-ua="Заміна заднього скла">Výměna zadního skla</option>
-              <option value="Výměna nabíjecího konektoru" data-cs="Výměna nabíjecího konektoru" data-en="Charging port replacement" data-ua="Заміна роз’єму зарядки">Výměna nabíjecího konektoru</option>
-              <option value="Výkup telefonu (nacenění)" data-cs="Výkup telefonu (nacenění)" data-en="Phone buyback (valuation)" data-ua="Викуп телефону (оцінка)">Výkup telefonu (nacenění)</option>
-              <option value="Jiný dotaz / závada" data-cs="Jiný dotaz / závada" data-en="Other question / issue" data-ua="Інше питання / несправність">Jiný dotaz / závada</option>
+              <option value="Výměna displeje">Výměna displeje</option>
+              <option value="Výměna baterie">Výměna baterie</option>
+              <option value="Výměna zadního skla">Výměna zadního skla</option>
+              <option value="Výměna nabíjecího konektoru">Výměna nabíjecího konektoru</option>
+              <option value="Výkup telefonu (nacenění)">Výkup telefonu (nacenění)</option>
+              <option value="Jiný dotaz / závada">Jiný dotaz / závada</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label data-cs="Popis závady" data-en="Issue description" data-ua="Опис несправності">Popis závady</label>
-            <textarea name="Popis závady" rows="3"
-              placeholder="Stručně popište, jak se závada projevuje nebo jak k poškození došlo."
-              data-placeholder-cs="Stručně popište, jak se závada projevuje nebo jak k poškození došlo."
-              data-placeholder-en="Briefly describe the issue or how the damage happened."
-              data-placeholder-ua="Коротко опишіть несправність або як сталося пошкодження."></textarea>
+            <label>Popis závady</label>
+            <textarea name="Popis závady" rows="3" placeholder="Stručně popište, jak se závada projevuje nebo jak k poškození došlo."></textarea>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label><span data-cs="Jméno" data-en="First name" data-ua="Ім’я">Jméno</span> <span class="req">*</span></label>
-              <input type="text" name="Jméno" required
-                placeholder="Zadejte jméno"
-                data-placeholder-cs="Zadejte jméno"
-                data-placeholder-en="Enter first name"
-                data-placeholder-ua="Введіть ім’я" />
+              <label>Jméno <span class="req">*</span></label>
+              <input type="text" name="Jméno" required placeholder="Zadejte jméno" />
             </div>
             <div class="form-group">
-              <label><span data-cs="Příjmení" data-en="Last name" data-ua="Прізвище">Příjmení</span> <span class="req">*</span></label>
-              <input type="text" name="Příjmení" required
-                placeholder="Zadejte příjmení"
-                data-placeholder-cs="Zadejte příjmení"
-                data-placeholder-en="Enter last name"
-                data-placeholder-ua="Введіть прізвище" />
+              <label>Příjmení <span class="req">*</span></label>
+              <input type="text" name="Příjmení" required placeholder="Zadejte příjmení" />
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label><span data-cs="Telefonní číslo" data-en="Phone number" data-ua="Номер телефону">Telefonní číslo</span> <span class="req">*</span></label>
-              <input type="tel" name="Telefon" required
-                placeholder="Např. 722 247 621"
-                data-placeholder-cs="Např. 722 247 621"
-                data-placeholder-en="E.g. +420 722 247 621"
-                data-placeholder-ua="Напр. +420 722 247 621" />
+              <label>Telefonní číslo <span class="req">*</span></label>
+              <input type="tel" name="Telefon" required placeholder="Např. 722 247 621" />
             </div>
             <div class="form-group">
-              <label data-cs="Email" data-en="Email" data-ua="Електронна пошта">Email</label>
-              <input type="email" name="Email"
-                placeholder="Např. vas@email.cz"
-                data-placeholder-cs="Např. vas@email.cz"
-                data-placeholder-en="E.g. you@email.com"
-                data-placeholder-ua="Напр. you@email.com" />
+              <label>Email</label>
+              <input type="email" name="Email" placeholder="Např. vas@email.cz" />
             </div>
           </div>
 
-          <button type="submit" class="btn-primary" style="width:100%; padding:14px; font-size:1rem;"
-            data-cs="Odeslat nezávaznou poptávku" data-en="Send Free Quote Request" data-ua="Надіслати запит">
+          <button type="submit" class="btn-primary" style="width:100%; padding:14px; font-size:1rem;">
             Odeslat nezávaznou poptávku
           </button>
         </form>
@@ -429,19 +447,13 @@
     <div class="container" style="max-width: 780px; text-align: center;">
       <div class="section-header" style="margin-bottom: 24px;">
         <span class="section-label">Google</span>
-        <h2 data-cs="Recenze zákazníků" data-en="Customer Reviews" data-ua="Відгуки клієнтів">Recenze zákazníků</h2>
+        <h2>Recenze zákazníků</h2>
       </div>
       <div class="card">
-        <p style="font-size: 1.05rem; margin-bottom: 16px;"
-           data-cs="Zatím zde nejsou žádné recenze z Google profilu <strong>iPonFix Litovel</strong>. Buďte první, kdo se podělí o zkušenost!"
-           data-en="There are no reviews from the <strong>iPonFix Litovel</strong> Google profile yet. Be the first to share your experience!"
-           data-ua="На профілі Google <strong>iPonFix Litovel</strong> ще немає відгуків. Будьте першим, хто поділиться досвідом!">
+        <p style="font-size: 1.05rem; margin-bottom: 16px;">
           Zatím zde nejsou žádné recenze z Google profilu <strong>iPonFix Litovel</strong>. Buďte první, kdo se podělí o zkušenost!
         </p>
-        <a href="https://www.google.com/maps/search/?api=1&query=iPonFix+Litovel" target="_blank" rel="noopener" class="btn-market"
-           data-cs="Zobrazit profil iPonFix na Googlu / Napsat recenzi ↗"
-           data-en="View iPonFix on Google / Write a review ↗"
-           data-ua="Переглянути профіль iPonFix у Google / Написати відгук ↗">
+        <a href="https://www.google.com/maps/search/?api=1&query=iPonFix+Litovel" target="_blank" rel="noopener" class="btn-market">
           Zobrazit profil iPonFix na Googlu / Napsat recenzi ↗
         </a>
       </div>
@@ -449,29 +461,24 @@
   </section>
 
   <!-- ===== 9. KONTAKT ===== -->
-  <!-- ===== 9. KONTAKT ===== -->
   <section id="kontakt" class="section-white">
     <div class="container">
       <div class="section-header">
-        <h2 data-cs="Kontakt" data-en="Contact" data-ua="Контакти">Kontakt</h2>
-        <p data-cs="Funguji po předchozí telefonické domluvě nebo přes zprávy." data-en="Available by prior phone appointment or message." data-ua="Працюю за попередньою домовленістю телефоном або через повідомлення.">
-          Funguji po předchozí telefonické domluvě nebo přes zprávy.
-        </p>
+        <h2>Kontakt</h2>
+        <p>Funguji po předchozí telefonické domluvě nebo přes zprávy.</p>
       </div>
       <div class="grid-2">
         <div class="card">
           <h3>David Vyhnánek (iPonFix)</h3>
-          <p style="margin-bottom:10px;"><span data-cs="OSVČ • IČO:" data-en="Sole trader • ID:" data-ua="ФОП • IČO:">OSVČ • IČO:</span> <strong>23838744</strong></p>
-          <p><strong data-cs="Sídlo:" data-en="Address:" data-ua="Адреса:">Sídlo:</strong> Unčovice 72, Litovel</p>
+          <p style="margin-bottom:10px;">OSVČ • IČO: <strong>23838744</strong></p>
+          <p><strong>Sídlo:</strong> Unčovice 72, Litovel</p>
           <p><strong>E-mail:</strong> <a href="mailto:iponfix@gmail.com">iponfix@gmail.com</a></p>
-          <p><strong data-cs="Telefon:" data-en="Phone:" data-ua="Телефон:">Telefon:</strong> <a href="tel:+420778449232">+420 778 449 232</a></p>
+          <p><strong>Telefon:</strong> <a href="tel:+420778449232">+420 778 449 232</a></p>
           <p><strong>Instagram:</strong> @iPonFix</p>
           <p><strong>Facebook:</strong> David Vyhnánek</p>
           <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
-            <a href="mailto:iponfix@gmail.com" class="btn-market"
-               data-cs="Poslat e-mail ↗" data-en="Send email ↗" data-ua="Написати лист ↗">Poslat e-mail ↗</a>
-            <a href="sms:+420778449232" class="btn-market"
-               data-cs="Poslat SMS ↗" data-en="Send SMS ↗" data-ua="Надіслати SMS ↗">Poslat SMS ↗</a>
+            <a href="mailto:iponfix@gmail.com" class="btn-market">Poslat e-mail ↗</a>
+            <a href="sms:+420778449232" class="btn-market">Poslat SMS ↗</a>
           </div>
         </div>
         <div>
@@ -484,10 +491,22 @@
     </div>
   </section>
 
-
   <footer>
     <p>© 2026 <strong>iPonFix</strong> • David Vyhnánek (IČO: 23838744) • Unčovice 72, Litovel</p>
   </footer>
+
+  <!-- ===== ZVĚTŠENÉ OKNO (MODAL) PRO DVOJFOTKU + ŠIPKY ===== -->
+  <div id="galleryModal" class="gallery-modal" onclick="closeGalleryModal(event)">
+    <div class="gallery-modal-content">
+      <button class="gallery-modal-close" onclick="closeGalleryModal()" aria-label="Zavřít">×</button>
+      <button class="modal-nav modal-prev" onclick="changeModalSlide(-1)" aria-label="Předchozí oprava">‹</button>
+      <button class="modal-nav modal-next" onclick="changeModalSlide(1)" aria-label="Další oprava">›</button>
+
+      <h3 id="modalTitle"></h3>
+      <div id="modalImages" class="modal-pair-images"></div>
+      <p id="modalDesc" class="modal-desc"></p>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
