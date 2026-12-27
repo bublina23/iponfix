@@ -139,7 +139,6 @@ function onBrandChange(brand) {
 }
 
 function onModelChange(modelIndex) {
- function onModelChange(modelIndex) {
   const brand = document.getElementById('select-brand').value;
   const resultDiv = document.getElementById('price-result');
   const t = i18n[currentLang];
@@ -175,7 +174,7 @@ function onModelChange(modelIndex) {
     return;
   }
 
-  // Pomocná funkce: pokud je hodnota "Po domluvě", vycentruje ji a udělá z ní odkaz na formulář
+  // Pomocná funkce: pokud je hodnota "Po domluvě", vycentruje ji a udělá z ní klikací odkaz na formulář
   function renderPriceItem(label, value) {
     if (value === "Po domluvě") {
       return `
@@ -202,37 +201,6 @@ function onModelChange(modelIndex) {
         ${renderPriceItem(t.back, item.back)}
         ${renderPriceItem(t.connector, item.connector)}
         ${renderPriceItem(t.other, item.other)}
-      </div>
-    </div>
-  `;
-}
-
-  }
-
-  resultDiv.innerHTML = `
-    <div class="price-result-card">
-      <h3>${item.model}</h3>
-      <div class="price-result-grid">
-        <div class="price-result-item">
-          <span>${t.display}</span>
-          <strong>${translateVal(item.display)}</strong>
-        </div>
-        <div class="price-result-item">
-          <span>${t.battery}</span>
-          <strong>${translateVal(item.battery)}</strong>
-        </div>
-        <div class="price-result-item">
-          <span>${t.back}</span>
-          <strong>${translateVal(item.back)}</strong>
-        </div>
-        <div class="price-result-item">
-          <span>${t.connector}</span>
-          <strong>${translateVal(item.connector)}</strong>
-        </div>
-        <div class="price-result-item">
-          <span>${t.other}</span>
-          <strong>${translateVal(item.other)}</strong>
-        </div>
       </div>
     </div>
   `;
