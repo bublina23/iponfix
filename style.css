@@ -838,3 +838,57 @@ a.brand .brand-name span {
 a.brand .brand-sub {
   color: #334155 !important; /* David Vyhnánek tmavší šedou */
 }
+/* ===== ZÁKAZ PŘETÉKÁNÍ STRÁNKY DO STRAN ===== */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* ===== PŘIZPŮSOBENÍ PRO TELEFONY ===== */
+@media (max-width: 680px) {
+  .top-bar {
+    padding: 8px 14px;
+    font-size: 0.78rem;
+  }
+
+  .top-bar-inner,
+  .top-bar-right {
+    gap: 6px 12px;
+  }
+
+  .main-nav {
+    padding: 10px 14px;
+  }
+
+  .main-nav-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Aby se jméno David Vyhnánek nezalomilo pod sebe */
+  .brand-sub {
+    white-space: nowrap;
+  }
+
+  /* Přepínač jazyků vpravo od loga */
+  .nav-actions {
+    display: contents;
+  }
+
+  .lang-switch {
+    order: 2;
+    margin-left: auto;
+  }
+
+  /* Tlačítko Nezávazná poptávka na celý řádek pod logem */
+  .nav-cta {
+    order: 3;
+    width: 100%;
+    text-align: center;
+    padding: 10px 14px;
+  }
+
+  .hero {
+    padding: 44px 16px;
+  }
+}
